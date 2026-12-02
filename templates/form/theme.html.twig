@@ -1,0 +1,44 @@
+{# templates/form/theme.html.twig #}
+{% use 'form_div_layout.html.twig' %}
+  
+{% block form_row %}
+    <div class="c-form__field">
+        {{ form_label(form) }}
+        {{ form_widget(form) }}
+        {{ form_errors(form) }}
+    </div>
+{% endblock %}
+
+{% block form_label %}
+    {% if label is not same as(false) %}
+        <label class="c-form__label" {% if id is defined %}for="{{ id }}"{% endif %}>
+            {{ label|trans(label_translation_parameters) }}
+        </label>
+    {% endif %}
+{% endblock %}
+  
+{% block form_widget_simple %}
+    {% set attr = attr|merge({class: (attr.class|default('') ~ ' c-form__input')|trim}) %}
+    {{ block('form_widget_simple', 'form_div_layout.html.twig') }}
+{% endblock %}
+  
+{% block textarea_widget %}
+    {% set attr = attr|merge({class: (attr.class|default('') ~ ' c-form__input')|trim, style: 'resize:none;'}) %}
+    {{ block('textarea_widget', 'form_div_layout.html.twig') }}
+{% endblock %}
+  
+{% block form_errors %}
+    {% if errors|length > 0 %}
+        <div class="c-form__hint" style="color: var(--color-danger);">
+            {% for error in errors %}
+                {{ error.message }}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+{% endblock %}
+  
+{% block submit_widget %}
+    {% set attr = attr|merge({class: (attr.class|default('') ~ ' c-btn c-btn--primary')|trim}) %}
+    {{ block('submit_widget', 'form_div_layout.html.twig') }}
+{% endblock %}
