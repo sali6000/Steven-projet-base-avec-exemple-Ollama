@@ -8,7 +8,7 @@ final readonly class ChatConversation
         public int $id,
         public string $title,
         public \DateTimeImmutable $createdAt,
-        public string $modelCode,
+        public ModelVersion $modelVersion,
     ) {
     }
 }

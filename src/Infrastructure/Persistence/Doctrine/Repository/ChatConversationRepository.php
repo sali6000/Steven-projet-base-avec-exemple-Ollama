@@ -3,7 +3,8 @@
 namespace App\Infrastructure\Persistence\Doctrine\Repository;
 
 use App\Application\Chat\Interface\ChatConversationRepositoryInterface;
-use App\Domain\Chat\ChatConversation as DomainChatConversation;
+use App\Domain\Chat\ChatConversation;
+use App\Domain\Chat\ModelVersion;
 use App\Infrastructure\Persistence\Doctrine\Entity\ChatConversation as DoctrineChatConversation;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -18,7 +19,7 @@ final class ChatConversationRepository extends ServiceEntityRepository implement
         parent::__construct($registry, DoctrineChatConversation::class);
     }
 
-    public function findById(int $id): ?DomainChatConversation
+    public function findById(int $id): ?ChatConversation
     {
         $conversation = $this->findOneBy(['id' => $id]);
 
@@ -26,15 +27,16 @@ final class ChatConversationRepository extends ServiceEntityRepository implement
             return null;
         }
 
-        return new DomainChatConversation(
+        return new ChatConversation(
             id: $conversation->getId()
                 ?? throw new \LogicException('A persisted conversation must have an ID.'),
             title: $conversation->getTitle()
                 ?? throw new \LogicException('A persisted conversation must have a title.'),
             createdAt: $conversation->getCreatedAt()
                 ?? throw new \LogicException('A persisted conversation must have a creation date.'),
-            modelCode: $conversation->getModel()->getVersion()
+            modelVersion: new ModelVersion($conversation->getModel()->getVersion()
                 ?? throw new \LogicException('A conversation model must have a version.'),
+                ),
         );
     }
 

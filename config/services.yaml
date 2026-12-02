@@ -14,9 +14,9 @@ services:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
 
-    App\Application\Agent\Interface\AgentRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\AgentRepository'
-    App\Application\Chat\Interface\ChatConversationRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\ChatConversationRepository'
-    App\Application\Chat\Interface\ChatMessageRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\ChatMessageRepository'
+    App\Application\Agent\Interface\AgentRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\AgentRepository'
+    App\Application\Chat\Interface\ChatConversationRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\ChatConversationRepository'
+    App\Application\Chat\Interface\ChatMessageRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\ChatMessageRepository'
     App\Application\Chat\Interface\ChatModelApiInterface: '@App\Infrastructure\API\OllamaChatClient'
 
     # makes classes in src/ available to be used as services

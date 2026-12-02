@@ -15,7 +15,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<DoctrineAgent>
+ * @extends ServiceEntityRepository<Agent>
  */
 final class AgentRepository extends ServiceEntityRepository implements AgentRepositoryInterface
 {

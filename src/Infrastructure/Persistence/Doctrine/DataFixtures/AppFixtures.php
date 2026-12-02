@@ -1,14 +1,14 @@
 <?php
 
-namespace App\DataFixtures;
+namespace App\Infrastructure\Persistence\Doctrine\DataFixtures;
 
-use App\Entity\Agent;
-use App\Entity\ChatConversation;
-use App\Entity\Context;
-use App\Entity\Instruction;
-use App\Entity\Job;
-use App\Entity\Model;
-use App\Entity\Personnality;
+use App\Infrastructure\Persistence\Doctrine\Entity\Agent;
+use App\Infrastructure\Persistence\Doctrine\Entity\ChatConversation;
+use App\Infrastructure\Persistence\Doctrine\Entity\Context;
+use App\Infrastructure\Persistence\Doctrine\Entity\Instruction;
+use App\Infrastructure\Persistence\Doctrine\Entity\Job;
+use App\Infrastructure\Persistence\Doctrine\Entity\Model;
+use App\Infrastructure\Persistence\Doctrine\Entity\Personnality;
 use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
