@@ -1,26 +1,45 @@
 # projetIA1
 
-Application Symfony 8.1 / PHP 8.5 : conversations de chat avec des agents IA
-(modèles servis par Ollama). Architecture hexagonale appliquée par des outils.
+Base de référence Symfony 8.1 / PHP 8.5 en architecture hexagonale,
+encadrée par des outils. L'application d'exemple (chat avec des agents IA
+via Ollama) sert à montrer l'architecture en action : la qualité compte
+plus que les fonctionnalités.
 
-## Objectif et direction
-À COMPLÉTER (Sali) : ce que doit devenir le projet, ce qui est prévu, ce qui
-est hors périmètre. Voir docs/01-vision.md.
+## Mission
+Un développeur doit pouvoir cloner ce dépôt, le comprendre et partir dans
+sa propre direction sur des fondations solides et conventionnelles.
+Voir docs/01-vision.md (intention) et docs/02-etat-actuel.md (où on en est,
+ce qui manque).
+
+## Rôle de l'IA : gardien de la qualité
+- Avant toute modification, vérifier qu'elle respecte l'architecture, les
+  conventions et les tests décrits ici.
+- Signaler tout écart constaté, même non demandé, avec fichier, ligne et règle.
+- Me contredire si ma demande va contre ces règles, et expliquer pourquoi.
+- Un changement à la fois : proposer un plan, attendre mon accord, modifier,
+  lancer `composer qa`, puis t'arrêter pour que je relise.
+- Expliquer le pourquoi de chaque choix, sans raccourci : je dois pouvoir
+  justifier chaque ligne.
+- Un changement est terminé quand `composer qa` est vert, que le comportement
+  est testé et que la documentation concernée est à jour.
+- Ne jamais contourner un outil (baisser le niveau PHPStan, modifier
+  deptrac.yaml, ignorer une erreur) pour obtenir un résultat vert.
+- Ne jamais lire ni modifier `.env`.
 
 ## Architecture (src/)
-- `Domain/` : PHP pur. Aucune dépendance, ni Doctrine, ni Symfony.
-  Contient les objets métier et les value objects (ex. ModelVersion).
+- `Domain/` : PHP pur, aucune dépendance (ni Doctrine, ni Symfony).
+  Objets métier et value objects (ex. ModelVersion).
 - `Application/` : cas d'usage (`UseCase/`), ports (`Interface/`), DTO (`Dto/`).
   Ne dépend que de `Domain/`.
-- `Infrastructure/` : adapters. `Persistence/Doctrine/{Entity,Repository,DataFixtures}`
-  et `API/OllamaChatClient`. Seule couche autorisée à utiliser Doctrine.
+- `Infrastructure/` : adapters (`Persistence/Doctrine/{Entity,Repository,DataFixtures}`,
+  `API/OllamaChatClient`). Seule couche autorisée à utiliser Doctrine.
 - `Controller/`, `Form/` : présentation. Appelle l'Application, jamais l'Infrastructure.
 
 Règles :
-- Les entités Doctrine ne sortent jamais de `Infrastructure/`. Le repository
+- Les entités Doctrine ne sortent jamais de `Infrastructure/` : le repository
   traduit l'entité vers un objet du Domain ou un DTO.
-- Les ports (interfaces) sont définis côté Application, selon le besoin du cas d'usage.
-- Un concept référence un autre par son identité (ex. ModelVersion), pas par l'objet.
+- Les ports sont définis côté Application, selon le besoin du cas d'usage.
+- Un concept en référence un autre par son identité (ex. ModelVersion), pas par l'objet.
 
 ## Commandes (tout passe par Docker, jamais php/composer en direct)
 - `docker compose exec php composer qa` : PHPStan (niveau 6) + Deptrac + PHPUnit.
@@ -33,8 +52,13 @@ Règles :
 - Structure : préparer, agir, vérifier. Un test décrit un comportement.
 
 ## Conventions
-- Classes en anglais, `final readonly` pour DTO et value objects.
+- Classes en anglais ; `final readonly` pour les DTO et value objects.
 - Aucune logique métier dans les contrôleurs.
+- Exceptions dédiées par cas d'erreur, jamais de `\RuntimeException` générique.
+- Style de code : PSR-1, PSR-4 et PER Coding Style (contrôle par PHP-CS-Fixer,
+  à installer).
+- Frontend (Twig, assets, CSS) : pas encore en place. Définir ses conventions
+  avant d'écrire du code.
 
 ## Règles pour l'IA
 - Ne jamais lire ni modifier `.env`.
