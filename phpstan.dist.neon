@@ -1,8 +1,20 @@
+# PHPSTAN : analyse le code sans l'exécuter et trouve les erreurs de types
+# (argument du mauvais type, méthode inexistante, null oublié…).
+# Lancé par `composer qa` (ou `composer phpstan`).
+#
+# CLAUDE.md : ne jamais baisser le niveau, ni ignorer une erreur, pour obtenir
+# un résultat vert. Aucune baseline (liste d'erreurs tolérées) n'existe.
+
+# Extension Doctrine : apprend à PHPStan le fonctionnement de Doctrine (il sait
+# que la base remplit les $id) et vérifie que le type PHP de chaque propriété
+# correspond à sa colonne (rules.neon).
 includes:
     - vendor/phpstan/phpstan-doctrine/extension.neon
     - vendor/phpstan/phpstan-doctrine/rules.neon
 
 parameters:
+    # Niveau de sévérité, de 0 à 10. Le niveau 6 exige notamment des types
+    # complets partout (paramètres, retours, contenu des tableaux).
     level: 6
     paths:
         - bin/

@@ -1,6 +1,15 @@
+# DEPTRAC : vérifie que chaque couche ne dépend que des couches autorisées.
+# Lancé par `composer qa` (ou `composer deptrac`). Une dépendance interdite,
+# par exemple un contrôleur qui utilise un repository Doctrine, fait échouer
+# le contrôle. Les règles d'architecture de CLAUDE.md sont écrites ici sous
+# une forme qu'un outil peut vérifier.
+#
+# CLAUDE.md : ne jamais modifier ce fichier pour faire passer un contrôle.
 deptrac:
   paths:
     - src
+  # Une « couche » est un ensemble de classes, reconnues par leur dossier
+  # (directory) ou par leur nom (classNameRegex, pour les bibliothèques).
   layers:
     - name: Domain
       collectors:
@@ -20,12 +29,19 @@ deptrac:
     - name: Symfony
       collectors:
         - { type: classNameRegex, value: '#^Symfony\\#' }
-    # PSR interfaces: standards without implementation (e.g. PSR-20 clock).
+    # Interfaces PSR : standards sans implémentation (ex. horloge PSR-20).
     - name: Psr
       collectors:
         - { type: classNameRegex, value: '#^Psr\\#' }
+  # Qui a le droit d'utiliser qui. Tout ce qui n'est pas listé est interdit.
   ruleset:
+    # Domain : rien du tout, PHP pur (le cœur ne dépend de personne).
     Domain: ~
+    # Application : le Domain, et les interfaces PSR (décision écrite dans
+    # CLAUDE.md ; sert à l'horloge PSR-20).
     Application: [Domain, Psr]
+    # Infrastructure : la seule couche qui a le droit d'utiliser Doctrine.
     Infrastructure: [Domain, Application, Doctrine, Symfony]
+    # Présentation (contrôleurs, formulaires) : l'Application, jamais
+    # l'Infrastructure directement.
     Presentation: [Domain, Application, Symfony]
