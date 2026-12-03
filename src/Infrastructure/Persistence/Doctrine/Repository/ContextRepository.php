@@ -9,6 +9,15 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * REPOSITORY DOCTRINE de l'entité Context, généré par MakerBundle.
+ *
+ * Couche : Infrastructure. Utilisé par aucun cas d'usage pour l'instant : il
+ * existe parce que l'entité le déclare (`repositoryClass`). Il deviendra un
+ * adapter le jour où un port de l'Application aura besoin de lire ces données.
+ *
+ * `@extends ServiceEntityRepository<Context>` indique à PHPStan que ce
+ * repository renvoie des Context (ex. find() renvoie ?Context).
+ *
  * @extends ServiceEntityRepository<Context>
  */
 class ContextRepository extends ServiceEntityRepository
@@ -17,29 +26,4 @@ class ContextRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Context::class);
     }
-
-    //    /**
-    //     * @return Context[] Returns an array of Context objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Context
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

@@ -7,14 +7,28 @@ namespace App\Infrastructure\Persistence\Doctrine\Entity;
 use App\Infrastructure\Persistence\Doctrine\Repository\ChatMessageRepository;
 use Doctrine\ORM\Mapping as ORM;
 
+/**
+ * ENTITÉ DOCTRINE : un message enregistré (table `chat_message`), question de
+ * l'utilisateur ou réponse d'un agent.
+ *
+ * Couche : Infrastructure. Écrite par : ChatMessageRepository, à partir d'un
+ * Domain\Chat\ChatMessage.
+ */
 #[ORM\Entity(repositoryClass: ChatMessageRepository::class)]
 class ChatMessage
 {
+    // Identifiant attribué par la base au premier enregistrement (flush) :
+    // il vaut null avant, d'où `?int` et `= null`. C'est la seule propriété
+    // nullable « par nature » ; PHPStan (phpstan-doctrine) le sait.
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    // Colonnes obligatoires (NOT NULL en base) : typées sans `?` et sans valeur
+    // par défaut, pour que le type PHP dise la même chose que la base. La
+    // propriété reste « non initialisée » tant que son setter n'est pas appelé ;
+    // Doctrine sait la remplir directement en lisant la base.
     #[ORM\Column(type: 'text')]
     private string $content;
 
@@ -24,6 +38,10 @@ class ChatMessage
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
+    // `author` vaut 'me' (utilisateur) ou 'agent' : un enum est envisagé
+    // (docs/02-etat-actuel.md). L'agent est null pour une question de
+    // l'utilisateur. La conversation est nullable en base, bien qu'un message
+    // en ait toujours une en pratique.
     #[ORM\ManyToOne(inversedBy: 'chatMessages')]
     private ?ChatConversation $conversation = null;
 

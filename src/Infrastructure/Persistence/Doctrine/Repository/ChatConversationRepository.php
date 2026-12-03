@@ -13,6 +13,15 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * ADAPTER (repository Doctrine) : lit une conversation en base et la traduit
+ * en objet du Domain.
+ *
+ * Rôle : implémenter le port ChatConversationRepositoryInterface. La version
+ * du modèle lié devient un value object ModelVersion, qui refuse d'exister
+ * si elle est vide.
+ *
+ * Couche : Infrastructure. Testé par ChatConversationRepositoryTest (vraie base).
+ *
  * @extends ServiceEntityRepository<DoctrineChatConversation>
  */
 final class ChatConversationRepository extends ServiceEntityRepository implements ChatConversationRepositoryInterface
@@ -38,29 +47,4 @@ final class ChatConversationRepository extends ServiceEntityRepository implement
             modelVersion: new ModelVersion($conversation->getModel()->getVersion()),
         );
     }
-
-    //    /**
-    //     * @return ChatConversation[] Returns an array of ChatConversation objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?ChatConversation
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

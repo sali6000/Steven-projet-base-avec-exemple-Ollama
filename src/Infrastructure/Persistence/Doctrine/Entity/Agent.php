@@ -9,14 +9,35 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
+/**
+ * ENTITÉ DOCTRINE : un agent IA, tel qu'il est enregistré en base (table
+ * `agent`), avec ses liens vers ses métiers, personnalités, instructions et
+ * contextes.
+ *
+ * Couche : Infrastructure. Lue par : AgentRepository, qui la traduit en
+ * Domain\Agent\Agent. Le reste de l'application ne voit jamais cette classe :
+ * c'est la règle « les entités Doctrine ne sortent jamais de l'Infrastructure ».
+ *
+ * Les propriétés de relation commencent par une majuscule ($Model, $Job…),
+ * contrairement à la convention camelCase : reste de génération, à corriger
+ * avec le renommage de Personnality (docs/02-etat-actuel.md). Ces noms sont
+ * aussi utilisés dans les `mappedBy` des autres entités.
+ */
 #[ORM\Entity(repositoryClass: AgentRepository::class)]
 class Agent
 {
+    // Identifiant attribué par la base au premier enregistrement (flush) :
+    // il vaut null avant, d'où `?int` et `= null`. C'est la seule propriété
+    // nullable « par nature » ; PHPStan (phpstan-doctrine) le sait.
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    // Colonnes obligatoires (NOT NULL en base) : typées sans `?` et sans valeur
+    // par défaut, pour que le type PHP dise la même chose que la base. La
+    // propriété reste « non initialisée » tant que son setter n'est pas appelé ;
+    // Doctrine sait la remplir directement en lisant la base.
     #[ORM\Column(length: 50)]
     private string $code;
 
@@ -29,9 +50,17 @@ class Agent
     #[ORM\Column]
     private bool $isActive;
 
+    // Le modèle d'IA associé à l'agent. Nullable en base. Le chat utilise
+    // aujourd'hui le modèle de la CONVERSATION, pas celui-ci.
     #[ORM\ManyToOne(inversedBy: 'agents')]
     private ?Model $Model = null;
 
+    // Relations plusieurs-à-plusieurs : un agent a plusieurs personnalités,
+    // contextes, métiers et instructions, et chacun peut servir à plusieurs
+    // agents. `inversedBy` fait de ce côté le côté « propriétaire » : c'est
+    // lui que Doctrine enregistre dans les tables de liaison (agent_job…).
+    // Collection est la liste de Doctrine ; elle se charge depuis la base
+    // seulement quand on la lit (chargement « paresseux »).
     /**
      * @var Collection<int, Personnality>
      */
@@ -144,6 +173,10 @@ class Agent
         return $this->Personnality;
     }
 
+    // Les méthodes add…/remove… ci-dessous (générées par MakerBundle) tiennent à
+    // jour LES DEUX côtés d'une relation : ajouter un métier à l'agent ajoute
+    // aussi l'agent dans la liste du métier. Sans cela, les objets en mémoire
+    // se contrediraient jusqu'au prochain rechargement depuis la base.
     public function addPersonnality(Personnality $personnality): static
     {
         if (!$this->Personnality->contains($personnality)) {

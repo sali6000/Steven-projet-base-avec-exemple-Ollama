@@ -10,14 +10,28 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
+/**
+ * ENTITÉ DOCTRINE : un modèle d'IA servi par Ollama (table `model`), avec sa
+ * version exacte (ex. « qwen3.5:0.8b »), celle qu'on envoie à Ollama.
+ *
+ * Couche : Infrastructure. Lue par : ChatConversationRepository, qui en
+ * extrait la version pour créer le value object Domain\Chat\ModelVersion.
+ */
 #[ORM\Entity(repositoryClass: ModelRepository::class)]
 class Model
 {
+    // Identifiant attribué par la base au premier enregistrement (flush) :
+    // il vaut null avant, d'où `?int` et `= null`. C'est la seule propriété
+    // nullable « par nature » ; PHPStan (phpstan-doctrine) le sait.
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    // Colonnes obligatoires (NOT NULL en base) : typées sans `?` et sans valeur
+    // par défaut, pour que le type PHP dise la même chose que la base. La
+    // propriété reste « non initialisée » tant que son setter n'est pas appelé ;
+    // Doctrine sait la remplir directement en lisant la base.
     #[ORM\Column(length: 50)]
     private string $code;
 
@@ -124,6 +138,8 @@ class Model
         return $this->agents;
     }
 
+    // add…/remove… (générées par MakerBundle) mettent à jour les deux côtés
+    // des relations modèle ↔ agents et modèle ↔ conversations.
     public function addAgent(Agent $agent): static
     {
         if (!$this->agents->contains($agent)) {
@@ -164,6 +180,11 @@ class Model
         return $this;
     }
 
+    // Une conversation ne peut pas exister sans modèle (colonne NOT NULL) :
+    // on ne peut donc pas la « détacher » de son modèle. Telle qu'écrite, cette
+    // garde se déclenche pour toute conversation de la liste, ce qui rend la
+    // méthode inutilisable ; elle n'est appelée nulle part. Sa suppression est
+    // proposée dans docs/02-etat-actuel.md (nettoyage).
     public function removeChatConversation(ChatConversation $chatConversation): static
     {
         if ($chatConversation->getModel() === $this) {

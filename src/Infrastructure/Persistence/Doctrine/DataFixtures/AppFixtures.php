@@ -15,6 +15,20 @@ use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
+/**
+ * FIXTURES : jeu de données de DÉVELOPPEMENT (un modèle, des personnalités,
+ * instructions, contextes, métiers, deux agents et une conversation).
+ *
+ * Lancé à la main par `bin/console doctrine:fixtures:load`, qui VIDE la base
+ * avant de la remplir : à ne jamais lancer sur des données réelles.
+ *
+ * Couche : Infrastructure (manipule directement les entités Doctrine).
+ * Les tests n'utilisent pas ces fixtures : chacun crée ses propres données,
+ * pour rester lisible et indépendant (voir DoctrineTestCase).
+ *
+ * Les codes d'agents créés ici ('agent_test', 'orne') doivent correspondre au
+ * paramètre app.chat.agent_codes de config/services.yaml.
+ */
 class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void

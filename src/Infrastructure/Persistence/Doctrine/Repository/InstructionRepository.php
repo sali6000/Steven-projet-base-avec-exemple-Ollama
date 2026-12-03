@@ -9,6 +9,15 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * REPOSITORY DOCTRINE de l'entité Instruction, généré par MakerBundle.
+ *
+ * Couche : Infrastructure. Utilisé par aucun cas d'usage pour l'instant : il
+ * existe parce que l'entité le déclare (`repositoryClass`). Il deviendra un
+ * adapter le jour où un port de l'Application aura besoin de lire ces données.
+ *
+ * `@extends ServiceEntityRepository<Instruction>` indique à PHPStan que ce
+ * repository renvoie des Instruction (ex. find() renvoie ?Instruction).
+ *
  * @extends ServiceEntityRepository<Instruction>
  */
 class InstructionRepository extends ServiceEntityRepository
@@ -17,29 +26,4 @@ class InstructionRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Instruction::class);
     }
-
-    //    /**
-    //     * @return Instruction[] Returns an array of Instruction objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('i')
-    //            ->andWhere('i.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('i.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Instruction
-    //    {
-    //        return $this->createQueryBuilder('i')
-    //            ->andWhere('i.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

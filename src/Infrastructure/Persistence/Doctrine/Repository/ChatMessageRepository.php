@@ -14,6 +14,14 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * ADAPTER (repository Doctrine) : enregistre en base un message du Domain.
+ *
+ * Rôle : implémenter le port ChatMessageRepositoryInterface. Ici le sens est
+ * inversé par rapport aux autres repositories : on traduit un objet du Domain
+ * (ChatMessageDomain) en entité Doctrine, puis on l'écrit.
+ *
+ * Couche : Infrastructure. Testé par ChatMessageRepositoryTest (vraie base).
+ *
  * @extends ServiceEntityRepository<ChatMessage>
  */
 final class ChatMessageRepository extends ServiceEntityRepository implements ChatMessageRepositoryInterface
@@ -31,6 +39,10 @@ final class ChatMessageRepository extends ServiceEntityRepository implements Cha
             ->setContent($messageDomain->content)
             ->setAuthor($messageDomain->author)
             ->setCreatedAt($messageDomain->createdAt)
+            // getReference() crée un « objet de référence » à partir d'un id,
+            // sans requête en base : le message du Domain ne connaît que les
+            // ids (référence par identité), et Doctrine n'a besoin que de l'id
+            // pour remplir la clé étrangère.
             ->setConversation($this->entityManager->getReference(
                 ChatConversation::class,
                 $messageDomain->conversationId,
@@ -39,32 +51,8 @@ final class ChatMessageRepository extends ServiceEntityRepository implements Cha
                 ? null
                 : $this->entityManager->getReference(Agent::class, $messageDomain->agentId));
 
+        // persist() prépare l'insertion, flush() l'exécute vraiment en base.
         $this->entityManager->persist($message);
         $this->entityManager->flush();
     }
-
-    //    /**
-    //     * @return ChatMessage[] Returns an array of ChatMessage objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?ChatMessage
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

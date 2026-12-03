@@ -18,6 +18,19 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * ADAPTER (repository Doctrine) : lit les agents en base et les traduit en
+ * objets du Domain.
+ *
+ * Rôle : implémenter le port AgentRepositoryInterface avec Doctrine. C'est
+ * ici, et seulement ici, que l'on passe de l'entité Doctrine Agent (une ligne
+ * de table et ses liens) à Domain\Agent\Agent (ce que l'application manipule).
+ *
+ * Couche : Infrastructure. Branché sur le port dans config/services.yaml.
+ * Testé contre une vraie base par tests/.../Repository/AgentRepositoryTest.php.
+ *
+ * Les alias `DoctrineAgent` et `DoctrineJob` évitent la confusion avec les
+ * classes du Domain du même nom : le nom simple désigne toujours le Domain.
+ *
  * @extends ServiceEntityRepository<DoctrineAgent>
  */
 final class AgentRepository extends ServiceEntityRepository implements AgentRepositoryInterface
@@ -35,7 +48,13 @@ final class AgentRepository extends ServiceEntityRepository implements AgentRepo
             return null;
         }
 
+        // array_values(...->toArray()) : une Collection Doctrine peut avoir des
+        // clés « à trous » ; array_values en fait une vraie liste 0, 1, 2…,
+        // comme l'exige le type list<Job> de l'objet du Domain.
         return new Agent(
+            // getId() ne peut pas être null pour un agent lu en base ; le
+            // `?? throw` le garantit et lève une exception claire si ce cas
+            // « impossible » arrivait un jour (signe d'un bug).
             id: $agent->getId()
                 ?? throw MissingIdentifierException::forEntity(DoctrineAgent::class),
             name: $agent->getName(),
@@ -60,29 +79,4 @@ final class AgentRepository extends ServiceEntityRepository implements AgentRepo
             )->toArray()),
         );
     }
-
-    //    /**
-    //     * @return Agent[] Returns an array of Agent objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('a')
-    //            ->andWhere('a.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('a.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Agent
-    //    {
-    //        return $this->createQueryBuilder('a')
-    //            ->andWhere('a.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

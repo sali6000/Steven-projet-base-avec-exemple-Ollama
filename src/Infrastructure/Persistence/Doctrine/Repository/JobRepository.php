@@ -9,6 +9,15 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * REPOSITORY DOCTRINE de l'entité Job, généré par MakerBundle.
+ *
+ * Couche : Infrastructure. Utilisé par aucun cas d'usage pour l'instant : il
+ * existe parce que l'entité le déclare (`repositoryClass`). Il deviendra un
+ * adapter le jour où un port de l'Application aura besoin de lire ces données.
+ *
+ * `@extends ServiceEntityRepository<Job>` indique à PHPStan que ce
+ * repository renvoie des Job (ex. find() renvoie ?Job).
+ *
  * @extends ServiceEntityRepository<Job>
  */
 class JobRepository extends ServiceEntityRepository
@@ -17,29 +26,4 @@ class JobRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Job::class);
     }
-
-    //    /**
-    //     * @return Job[] Returns an array of Job objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('j')
-    //            ->andWhere('j.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('j.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Job
-    //    {
-    //        return $this->createQueryBuilder('j')
-    //            ->andWhere('j.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }
