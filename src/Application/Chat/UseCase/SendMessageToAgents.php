@@ -15,6 +15,7 @@ use App\Application\Chat\Interface\ChatConversationRepositoryInterface;
 use App\Application\Chat\Interface\ChatMessageRepositoryInterface;
 use App\Application\Chat\Interface\ChatModelApiInterface;
 use App\Domain\Chat\ChatMessage;
+use Psr\Clock\ClockInterface;
 
 final class SendMessageToAgents
 {
@@ -23,6 +24,7 @@ final class SendMessageToAgents
         private ChatConversationRepositoryInterface $conversations,
         private ChatMessageRepositoryInterface $chatMessage,
         private ChatModelApiInterface $ai,
+        private ClockInterface $clock,
     ) {}
 
     /**
@@ -100,7 +102,7 @@ final class SendMessageToAgents
         $message = new ChatMessage(
             content: $content,
             author: $author,
-            createdAt: new \DateTimeImmutable(),
+            createdAt: $this->clock->now(),
             conversationId: $conversationId,
             agentId: $agentId,
         );

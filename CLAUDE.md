@@ -31,7 +31,9 @@ ce qui manque).
   Objets métier et value objects (ex. ModelVersion).
 - `Application/` : cas d'usage (`UseCase/`), ports (`Interface/`), DTO (`Dto/`),
   exceptions (`Exception/`).
-  Ne dépend que de `Domain/`.
+  Ne dépend que de `Domain/` et des interfaces PSR (standards sans
+  implémentation, ex. PSR-20 `ClockInterface` pour l'heure courante) ;
+  autorisation déclarée dans deptrac.yaml (couche `Psr`).
 - `Infrastructure/` : adapters (`Persistence/Doctrine/{Entity,Repository,DataFixtures}`,
   `API/OllamaChatClient`). Seule couche autorisée à utiliser Doctrine.
 - `Controller/`, `Form/` : présentation. Appelle l'Application, jamais l'Infrastructure.

@@ -20,8 +20,12 @@ deptrac:
     - name: Symfony
       collectors:
         - { type: classNameRegex, value: '#^Symfony\\#' }
+    # PSR interfaces: standards without implementation (e.g. PSR-20 clock).
+    - name: Psr
+      collectors:
+        - { type: classNameRegex, value: '#^Psr\\#' }
   ruleset:
     Domain: ~
-    Application: [Domain]
+    Application: [Domain, Psr]
     Infrastructure: [Domain, Application, Doctrine, Symfony]
     Presentation: [Domain, Application, Symfony]

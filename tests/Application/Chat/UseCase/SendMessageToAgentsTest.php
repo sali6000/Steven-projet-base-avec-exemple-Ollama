@@ -18,6 +18,7 @@ use App\Tests\Fake\InMemoryAgentRepository;
 use App\Tests\Fake\InMemoryChatConversationRepository;
 use App\Tests\Fake\InMemoryChatMessageRepository;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Clock\MockClock;
 
 final class SendMessageToAgentsTest extends TestCase
 {
@@ -39,6 +40,7 @@ final class SendMessageToAgentsTest extends TestCase
             $this->conversations,
             $this->messages,
             $this->ai,
+            new MockClock('2026-12-03 14:30:00'),
         );
     }
 
@@ -72,6 +74,19 @@ final class SendMessageToAgentsTest extends TestCase
 
         self::assertSame('agent', $saved[2]->author);
         self::assertSame(20, $saved[2]->agentId);
+    }
+
+    public function testDatesEveryMessageWithTheCurrentTime(): void
+    {
+        $this->conversations->add($this->aConversation(1));
+        $this->agents->add('dev', $this->anAgent(10, 'Développeur web'));
+
+        $this->useCase->execute(1, 'Bonjour', ['dev']);
+
+        self::assertEquals(
+            [new \DateTimeImmutable('2026-12-03 14:30:00'), new \DateTimeImmutable('2026-12-03 14:30:00')],
+            array_map(static fn(ChatMessage $message): \DateTimeImmutable => $message->createdAt, $this->messages->all()),
+        );
     }
 
     public function testAsksTheModelOfTheConversation(): void

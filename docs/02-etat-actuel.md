@@ -24,31 +24,32 @@
   ports sont branchés sur les faux, voir `when@test` dans
   `config/services.yaml`) et les trois repositories Doctrine (base `app_test`,
   transaction annulée par test avec dama/doctrine-test-bundle).
+- Heure courante injectée (PSR-20 `ClockInterface`, implémentée par
+  symfony/clock ; `MockClock` dans les tests). L'Application est autorisée à
+  dépendre des interfaces PSR, couche `Psr` déclarée dans deptrac.yaml.
 - Mises à jour de sécurité Symfony et Twig appliquées (`composer audit` :
   aucune vulnérabilité connue au 3 décembre 2026).
 
 ## À faire (ordre proposé, à valider)
-1. Horloge injectée (PSR-20) à la place de `new \DateTimeImmutable()` dans
-   les cas d'usage.
-2. Id d'une conversation non encore persistée (ChatConversation::$id est un
+1. Id d'une conversation non encore persistée (ChatConversation::$id est un
    int obligatoire).
-3. Modèle de Domain pour Agent (l'interface renvoie aujourd'hui un DTO).
-4. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
-5. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
+2. Modèle de Domain pour Agent (l'interface renvoie aujourd'hui un DTO).
+3. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
+4. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
    est copié d'une page de contact d'un autre site (textes, classes CSS,
    flashes inutilisés, HTML invalide ligne 42) : à réécrire une fois les
    conventions posées. `/` répond 404 : une page d'accueil (liste des
    conversations) reste à créer.
-6. Renommer Personnality en Personality, et passer en camelCase les
+5. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-7. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
+6. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
    (src/Controller, src/Migrations), nom et description du squelette dans
    `composer.json`, exclusions DTO une à une dans `config/services.yaml`,
    `EntityManagerInterface` redondant dans ChatMessageRepository, classes
    non `final` (ChatType, repositories), `Model::removeChatConversation()`
    inutilisée et inutilisable (sa garde se déclenche toujours).
-8. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
+7. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
    PHPUnit et Doctrine commentées) ; rien ne garantit côté dépôt un `qa`
    vert avant fusion. La CI devra aussi créer et migrer la base de test.
 
