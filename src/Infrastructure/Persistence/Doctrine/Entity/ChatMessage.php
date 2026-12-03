@@ -14,13 +14,13 @@ class ChatMessage
     private ?int $id = null;
 
     #[ORM\Column(type: 'text')]
-    private ?string $content = null;
+    private string $content;
 
     #[ORM\Column(length: 50)]
-    private ?string $author = null;
+    private string $author;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $createdAt = null;
+    private \DateTimeImmutable $createdAt;
 
     #[ORM\ManyToOne(inversedBy: 'chatMessages')]
     private ?ChatConversation $conversation = null;
@@ -33,7 +33,7 @@ class ChatMessage
         return $this->id;
     }
 
-    public function getContent(): ?string
+    public function getContent(): string
     {
         return $this->content;
     }
@@ -45,7 +45,7 @@ class ChatMessage
         return $this;
     }
 
-    public function getAuthor(): ?string
+    public function getAuthor(): string
     {
         return $this->author;
     }
@@ -57,7 +57,7 @@ class ChatMessage
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTimeImmutable
+    public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
     }

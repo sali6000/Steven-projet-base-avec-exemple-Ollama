@@ -16,19 +16,19 @@ class Model
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $code = null;
+    private string $code;
 
     #[ORM\Column(length: 100)]
-    private ?string $name = null;
+    private string $name;
 
     #[ORM\Column(length: 500)]
-    private ?string $description = null;
+    private string $description;
 
     #[ORM\Column(length: 50)]
-    private ?string $version = null;
+    private string $version;
 
     #[ORM\Column]
-    private ?bool $isActive = null;
+    private bool $isActive;
 
     /**
      * @var Collection<int, Agent>
@@ -53,7 +53,7 @@ class Model
         return $this->id;
     }
 
-    public function getCode(): ?string
+    public function getCode(): string
     {
         return $this->code;
     }
@@ -65,7 +65,7 @@ class Model
         return $this;
     }
 
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -77,7 +77,7 @@ class Model
         return $this;
     }
 
-    public function getDescription(): ?string
+    public function getDescription(): string
     {
         return $this->description;
     }
@@ -89,7 +89,7 @@ class Model
         return $this;
     }
 
-    public function getVersion(): ?string
+    public function getVersion(): string
     {
         return $this->version;
     }
@@ -101,7 +101,7 @@ class Model
         return $this;
     }
 
-    public function isActive(): ?bool
+    public function isActive(): bool
     {
         return $this->isActive;
     }

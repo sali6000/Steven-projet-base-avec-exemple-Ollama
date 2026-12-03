@@ -35,33 +35,25 @@ final class AgentRepository extends ServiceEntityRepository implements AgentRepo
         return new AgentPromptData(
             agentId: $agent->getId()
                 ?? throw new \LogicException('A persisted agent must have an ID.'),
-            name: $agent->getName()
-                ?? throw new \LogicException('An agent must have a name.'),
+            name: $agent->getName(),
             jobs: array_values($agent->getJob()->map(
                 fn (Job $job): AgentJobPromptData => new AgentJobPromptData(
-                    name: $job->getName()
-                        ?? throw new \LogicException('A job must have a name.'),
-                    description: $job->getDescription()
-                        ?? throw new \LogicException('A job must have a description.'),
-                    prompt: $job->getPrompt()
-                        ?? throw new \LogicException('A job must have a prompt.'),
+                    name: $job->getName(),
+                    description: $job->getDescription(),
+                    prompt: $job->getPrompt(),
                 ),
             )->toArray()),
             personalities: array_values($agent->getPersonnality()->map(
                 fn (Personnality $personnality): AgentPersonalityPromptData => new AgentPersonalityPromptData(
-                    name: $personnality->getName()
-                        ?? throw new \LogicException('A personality must have a name.'),
-                    prompt: $personnality->getPrompt()
-                        ?? throw new \LogicException('A personality must have a prompt.'),
+                    name: $personnality->getName(),
+                    prompt: $personnality->getPrompt(),
                 ),
             )->toArray()),
             rules: array_values($agent->getInstruction()->map(
-                fn (Instruction $instruction): string => $instruction->getPrompt()
-                    ?? throw new \LogicException('An instruction must have a prompt.'),
+                fn (Instruction $instruction): string => $instruction->getPrompt(),
             )->toArray()),
             contexts: array_values($agent->getContext()->map(
-                fn (Context $context): string => $context->getPrompt()
-                    ?? throw new \LogicException('A context must have a prompt.'),
+                fn (Context $context): string => $context->getPrompt(),
             )->toArray()),
         );
     }

@@ -16,10 +16,10 @@ class ChatConversation
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
-    private ?string $title = null;
+    private string $title;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $createdAt = null;
+    private \DateTimeImmutable $createdAt;
 
     /**
      * @var Collection<int, ChatMessage>
@@ -42,7 +42,7 @@ class ChatConversation
         return $this->id;
     }
 
-    public function getTitle(): ?string
+    public function getTitle(): string
     {
         return $this->title;
     }
@@ -54,7 +54,7 @@ class ChatConversation
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTimeImmutable
+    public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
     }

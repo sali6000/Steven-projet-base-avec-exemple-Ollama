@@ -30,13 +30,9 @@ final class ChatConversationRepository extends ServiceEntityRepository implement
         return new ChatConversation(
             id: $conversation->getId()
                 ?? throw new \LogicException('A persisted conversation must have an ID.'),
-            title: $conversation->getTitle()
-                ?? throw new \LogicException('A persisted conversation must have a title.'),
-            createdAt: $conversation->getCreatedAt()
-                ?? throw new \LogicException('A persisted conversation must have a creation date.'),
-            modelVersion: new ModelVersion($conversation->getModel()->getVersion()
-                ?? throw new \LogicException('A conversation model must have a version.'),
-                ),
+            title: $conversation->getTitle(),
+            createdAt: $conversation->getCreatedAt(),
+            modelVersion: new ModelVersion($conversation->getModel()->getVersion()),
         );
     }
 

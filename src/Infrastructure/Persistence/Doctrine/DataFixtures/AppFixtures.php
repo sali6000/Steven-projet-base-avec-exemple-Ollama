@@ -99,7 +99,11 @@ PROMPT
         ], $manager);
     }
 
-    private function persistEntities(array $entities, ObjectManager $doctrine) {
+    /**
+     * @param list<object> $entities
+     */
+    private function persistEntities(array $entities, ObjectManager $doctrine): void
+    {
         foreach ($entities as $entity) { $doctrine->persist($entity);}
         $doctrine->flush();
     }

@@ -59,9 +59,3 @@ Règles :
   à installer).
 - Frontend (Twig, assets, CSS) : pas encore en place. Définir ses conventions
   avant d'écrire du code.
-
-## Règles pour l'IA
-- Ne jamais lire ni modifier `.env`.
-- Ne jamais modifier `deptrac.yaml` ni baisser le niveau PHPStan pour faire passer un contrôle.
-- Proposer un plan avant toute modification touchant plusieurs fichiers.
-- Expliquer le pourquoi de chaque choix d'architecture.

@@ -16,16 +16,16 @@ class Agent
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $code = null;
+    private string $code;
 
     #[ORM\Column(length: 100)]
-    private ?string $name = null;
+    private string $name;
 
     #[ORM\Column(length: 500)]
-    private ?string $description = null;
+    private string $description;
 
     #[ORM\Column]
-    private ?bool $isActive = null;
+    private bool $isActive;
 
     #[ORM\ManyToOne(inversedBy: 'agents')]
     private ?Model $Model = null;
@@ -74,7 +74,7 @@ class Agent
         return $this->id;
     }
 
-    public function getCode(): ?string
+    public function getCode(): string
     {
         return $this->code;
     }
@@ -86,7 +86,7 @@ class Agent
         return $this;
     }
 
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -98,7 +98,7 @@ class Agent
         return $this;
     }
 
-    public function getDescription(): ?string
+    public function getDescription(): string
     {
         return $this->description;
     }
@@ -110,7 +110,7 @@ class Agent
         return $this;
     }
 
-    public function isActive(): ?bool
+    public function isActive(): bool
     {
         return $this->isActive;
     }
