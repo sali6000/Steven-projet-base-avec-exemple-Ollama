@@ -74,7 +74,7 @@ final class SendMessageToAgents
 
             $answer = $this->ai->ask($conversation->modelVersion->value, $prompt, $content);
 
-            $this->saveMessage($conversation->id, $answer, 'agent', $agent->agentId);
+            //$this->saveMessage($conversation->id, $answer, 'agent', $agent->agentId);
 
             $results[] = new AgentAnswer($agent, $answer);
         }

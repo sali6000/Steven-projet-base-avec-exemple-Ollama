@@ -29,6 +29,7 @@
         "deptrac/deptrac": "^4.7",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
         "phpstan/phpstan": "^2.3",
+        "phpunit/phpunit": "^13.4",
         "symfony/maker-bundle": "^1.68",
         "symfony/stopwatch": "8.1.*",
         "symfony/web-profiler-bundle": "8.1.*"
@@ -74,6 +75,14 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "phpstan": "phpstan analyse",
+        "deptrac": "deptrac analyse",
+        "test": "phpunit",
+        "qa": [
+            "@phpstan",
+            "@deptrac",
+            "@test"
         ]
     },
     "conflict": {
