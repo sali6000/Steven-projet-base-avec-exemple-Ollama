@@ -10,10 +10,12 @@ final class OllamaChatClient implements ChatModelApiInterface
 {
     public function __construct(
         private HttpClientInterface $httpClient,
-        #[Autowire('%env(OLLAMA_BASE_URL)%')] private string $baseUrl,
+        #[Autowire('%env(OLLAMA_BASE_URL)%')]
+        private string $baseUrl,
     ) {}
 
-    public function ask(string $modelAi, string $prompt, string $question): string {
+    public function ask(string $modelAi, string $prompt, string $question): string
+    {
 
         $response = $this->httpClient->request(
             'POST',

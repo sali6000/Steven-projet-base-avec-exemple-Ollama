@@ -51,21 +51,21 @@ final class SendMessageToAgents
 
         foreach ($agents as $agent) {
             $prompt = sprintf(
-                "Tu es un spécialiste : %s.\n" .
-                "Ta mission : %s.\n" .
-                "Ton style de réponse : %s.\n" .
-                "Règles supplémentaires : %s.\n\n" .
-                "Contexte de l'utilisateur : %s",
+                "Tu es un spécialiste : %s.\n"
+                . "Ta mission : %s.\n"
+                . "Ton style de réponse : %s.\n"
+                . "Règles supplémentaires : %s.\n\n"
+                . "Contexte de l'utilisateur : %s",
                 implode(', ', array_map(
-                    fn (AgentJobPromptData $job): string => $job->name,
+                    fn(AgentJobPromptData $job): string => $job->name,
                     $agent->jobs,
                 )),
                 implode(', ', array_map(
-                    fn (AgentJobPromptData $job): string => $job->prompt,
+                    fn(AgentJobPromptData $job): string => $job->prompt,
                     $agent->jobs,
                 )),
                 implode(', ', array_map(
-                    fn (AgentPersonalityPromptData $personality): string => $personality->prompt,
+                    fn(AgentPersonalityPromptData $personality): string => $personality->prompt,
                     $agent->personalities,
                 )),
                 implode(', ', $agent->rules),
@@ -81,7 +81,7 @@ final class SendMessageToAgents
 
         return $results;
     }
-    
+
     private function saveMessage(
         int $conversationId,
         string $content,

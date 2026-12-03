@@ -4,6 +4,7 @@ namespace App\Application\Chat\Interface;
 
 use App\Domain\Chat\ChatMessage;
 
-interface ChatMessageRepositoryInterface {
+interface ChatMessageRepositoryInterface
+{
     public function persistMessage(ChatMessage $message): void;
 }

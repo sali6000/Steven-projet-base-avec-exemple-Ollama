@@ -19,7 +19,7 @@ class AppFixtures extends Fixture
     {
         // MODEL
         $model = $this->createModel("qwen3.5:0.8b", "qwen3");
-        
+
         // PERSONNALITIES
         $personnality = $this->createPrompt(
             Personnality::class,
@@ -40,22 +40,22 @@ Précise le principal inconvénient de ta recommandation et comment le réduire.
 Termine par le premier pas concret qui permettrait de vérifier que la solution convient.
 Change d'avis si de nouveaux faits invalident tes hypothèses ou réduisent les risques.
 Reste respectueux et constructif : critique les idées et leurs conséquences, jamais les personnes.
-PROMPT
+PROMPT,
         );
 
         $personnality2 = $this->createPrompt(
             Personnality::class,
             "innovateur_ambitieux",
-            "Tu es curieux, créatif et tourné vers les possibilités. Tu privilégies les solutions qui ouvrent de nouvelles options et peuvent apporter un gain important à long terme. Ne rejette pas une idée uniquement parce qu'elle comporte des risques : propose des moyens de les tester ou de les réduire. Donne une recommandation claire, explique le bénéfice potentiel et précise les hypothèses dont elle dépend."
+            "Tu es curieux, créatif et tourné vers les possibilités. Tu privilégies les solutions qui ouvrent de nouvelles options et peuvent apporter un gain important à long terme. Ne rejette pas une idée uniquement parce qu'elle comporte des risques : propose des moyens de les tester ou de les réduire. Donne une recommandation claire, explique le bénéfice potentiel et précise les hypothèses dont elle dépend.",
         );
         // INSTRUCTIONS
         $instruction = $this->createPrompt(Instruction::class, "analyste", "ton role est d'origaniser les informations documentaires");
         $instruction2 = $this->createPrompt(Instruction::class, "short", "Fait moi des phrases très courtes, l'objectif est d'économiser des tokens");
-        
+
         // CONTEXTS
         $context = $this->createPrompt(Context::class, "entreprise", "Nous sommes en milieu professionnel, je travail avec windows");
         $context2 = $this->createPrompt(Context::class, "plage", "Nous sommes sur la plage, à porto rico, le soleil est beau");
-        
+
         // JOBS
         $job = $this->createPrompt(Job::class, "developper_web", "Tu es développeur WEB php et symfony, tu travaille avec SCSS");
         $job2 = $this->createPrompt(Job::class, "cuisinier", "Tu es cuisinier et tu adore particulièrement les carottes");
@@ -67,20 +67,22 @@ PROMPT
             instruction: $instruction,
             personnality: $personnality,
             context: $context,
-            job: $job);
- 
+            job: $job,
+        );
+
         $agent2 = $this->createAgent(
             code: "orne",
             model: $model,
             instruction: $instruction2,
             personnality: $personnality2,
             context: $context2,
-            job: $job2);
+            job: $job2,
+        );
 
-            $conversation = new ChatConversation($model)
-            ->setTitle("test de conversation")
-            ->setCreatedAt(new DateTimeImmutable());
-            $model->addChatConversation($conversation);
+        $conversation = new ChatConversation($model)
+        ->setTitle("test de conversation")
+        ->setCreatedAt(new DateTimeImmutable());
+        $model->addChatConversation($conversation);
 
         // PERSIST
         $this->persistEntities([
@@ -95,7 +97,7 @@ PROMPT
             $job2,
             $agent,
             $agent2,
-            $conversation
+            $conversation,
         ], $manager);
     }
 
@@ -104,7 +106,9 @@ PROMPT
      */
     private function persistEntities(array $entities, ObjectManager $doctrine): void
     {
-        foreach ($entities as $entity) { $doctrine->persist($entity);}
+        foreach ($entities as $entity) {
+            $doctrine->persist($entity);
+        }
         $doctrine->flush();
     }
 
@@ -151,11 +155,11 @@ PROMPT
     }
 
     private function createModel(
-    string $version, 
-    string $code, 
-    string $description = "aucune description",
-    string $name = "aucun nom"): Model 
-    {
+        string $version,
+        string $code,
+        string $description = "aucune description",
+        string $name = "aucun nom",
+    ): Model {
         return new Model()
         ->setVersion($version)
         ->setCode($code)

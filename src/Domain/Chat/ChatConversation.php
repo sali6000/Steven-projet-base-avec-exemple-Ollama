@@ -9,6 +9,5 @@ final readonly class ChatConversation
         public string $title,
         public \DateTimeImmutable $createdAt,
         public ModelVersion $modelVersion,
-    ) {
-    }
+    ) {}
 }

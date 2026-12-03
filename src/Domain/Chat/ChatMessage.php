@@ -10,6 +10,5 @@ final readonly class ChatMessage
         public \DateTimeImmutable $createdAt,
         public int $conversationId,
         public ?int $agentId = null,
-    ) {
-    }
+    ) {}
 }

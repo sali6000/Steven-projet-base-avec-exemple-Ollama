@@ -9,8 +9,7 @@ final class GetConversationById
 {
     public function __construct(
         private ChatConversationRepositoryInterface $conversation,
-    ) {
-    }
+    ) {}
 
     public function execute(int $id): ?ChatConversation
     {

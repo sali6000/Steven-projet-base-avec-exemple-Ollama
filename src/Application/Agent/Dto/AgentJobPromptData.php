@@ -8,6 +8,5 @@ final readonly class AgentJobPromptData
         public string $name,
         public string $description,
         public string $prompt,
-    ) {
-    }
+    ) {}
 }

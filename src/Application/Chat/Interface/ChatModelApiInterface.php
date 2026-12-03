@@ -2,6 +2,7 @@
 
 namespace App\Application\Chat\Interface;
 
-interface ChatModelApiInterface {
+interface ChatModelApiInterface
+{
     public function ask(string $modelAi, string $prompt, string $question): string;
 }

@@ -7,6 +7,5 @@ final readonly class AgentPersonalityPromptData
     public function __construct(
         public string $name,
         public string $prompt,
-    ) {
-    }
+    ) {}
 }

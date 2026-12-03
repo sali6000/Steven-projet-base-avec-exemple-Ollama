@@ -4,9 +4,9 @@
 - Couches Domain / Application / Infrastructure en place ; le Chat est migré
   (ports, cas d'usage SendMessageToAgents et GetConversationById).
 - Entités, repositories et fixtures Doctrine dans Infrastructure/Persistence/Doctrine.
-- PHPStan (niveau 6, avec phpstan/phpstan-doctrine et ses règles), Deptrac
-  (0 violation) et PHPUnit, réunis dans `composer qa`. Aucune baseline, aucune
-  erreur ignorée.
+- PHP-CS-Fixer (`@PER-CS`), PHPStan (niveau 6, avec phpstan/phpstan-doctrine
+  et ses règles), Deptrac (0 violation) et PHPUnit, réunis dans `composer qa`.
+  Aucune baseline, aucune erreur ignorée. Tout le code est au format PER.
 - Entités Doctrine alignées sur leur mapping : les colonnes NOT NULL sont des
   propriétés non nullables (seul `$id`, généré par la base, reste nullable).
 - Tests : SendMessageToAgents (faux en mémoire) et ModelVersion.
@@ -14,10 +14,8 @@
   aucune vulnérabilité connue au 3 décembre 2026).
 
 ## À faire (ordre proposé, à valider)
-1. Installer PHP-CS-Fixer (PER Coding Style) et l'ajouter à `composer qa`.
-   Écarts déjà visibles : accolades (ChatMessageRepositoryInterface,
-   ChatModelApiInterface, OllamaChatClient::ask), indentation de
-   GetAgentByCode, fins de fichier. Décider de `declare(strict_types=1)`.
+1. Décider de `declare(strict_types=1)` (règle « risky » de PHP-CS-Fixer :
+   change le comportement à l'exécution, commit dédié avec tests).
 2. Exceptions dédiées à la place des exceptions génériques :
    `\RuntimeException` (SendMessageToAgents, OllamaChatClient),
    `\LogicException` (`getId()` null dans les repositories),
@@ -47,6 +45,9 @@
     `composer.json`, exclusions DTO une à une dans `config/services.yaml`,
     `EntityManagerInterface` redondant dans ChatMessageRepository, classes
     non `final` (ChatType, repositories).
+12. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
+    PHPUnit et Doctrine commentées) ; rien ne garantit côté dépôt un `qa`
+    vert avant fusion.
 
 ## À vérifier
 - Emplacement des migrations (src/Migrations) ; ni elles ni `Kernel.php`

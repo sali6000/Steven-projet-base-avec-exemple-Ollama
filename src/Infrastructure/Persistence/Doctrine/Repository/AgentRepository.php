@@ -37,49 +37,49 @@ final class AgentRepository extends ServiceEntityRepository implements AgentRepo
                 ?? throw new \LogicException('A persisted agent must have an ID.'),
             name: $agent->getName(),
             jobs: array_values($agent->getJob()->map(
-                fn (Job $job): AgentJobPromptData => new AgentJobPromptData(
+                fn(Job $job): AgentJobPromptData => new AgentJobPromptData(
                     name: $job->getName(),
                     description: $job->getDescription(),
                     prompt: $job->getPrompt(),
                 ),
             )->toArray()),
             personalities: array_values($agent->getPersonnality()->map(
-                fn (Personnality $personnality): AgentPersonalityPromptData => new AgentPersonalityPromptData(
+                fn(Personnality $personnality): AgentPersonalityPromptData => new AgentPersonalityPromptData(
                     name: $personnality->getName(),
                     prompt: $personnality->getPrompt(),
                 ),
             )->toArray()),
             rules: array_values($agent->getInstruction()->map(
-                fn (Instruction $instruction): string => $instruction->getPrompt(),
+                fn(Instruction $instruction): string => $instruction->getPrompt(),
             )->toArray()),
             contexts: array_values($agent->getContext()->map(
-                fn (Context $context): string => $context->getPrompt(),
+                fn(Context $context): string => $context->getPrompt(),
             )->toArray()),
         );
     }
 
-//    /**
-//     * @return Agent[] Returns an array of Agent objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('a')
-//            ->andWhere('a.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('a.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    //    /**
+    //     * @return Agent[] Returns an array of Agent objects
+    //     */
+    //    public function findByExampleField($value): array
+    //    {
+    //        return $this->createQueryBuilder('a')
+    //            ->andWhere('a.exampleField = :val')
+    //            ->setParameter('val', $value)
+    //            ->orderBy('a.id', 'ASC')
+    //            ->setMaxResults(10)
+    //            ->getQuery()
+    //            ->getResult()
+    //        ;
+    //    }
 
-//    public function findOneBySomeField($value): ?Agent
-//    {
-//        return $this->createQueryBuilder('a')
-//            ->andWhere('a.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    //    public function findOneBySomeField($value): ?Agent
+    //    {
+    //        return $this->createQueryBuilder('a')
+    //            ->andWhere('a.exampleField = :val')
+    //            ->setParameter('val', $value)
+    //            ->getQuery()
+    //            ->getOneOrNullResult()
+    //        ;
+    //    }
 }

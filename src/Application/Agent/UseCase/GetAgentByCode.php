@@ -7,13 +7,12 @@ use App\Application\Agent\Interface\AgentRepositoryInterface;
 
 final class GetAgentByCode
 {
-public function __construct(
-    private AgentRepositoryInterface $agent,
-) {
-}
+    public function __construct(
+        private AgentRepositoryInterface $agent,
+    ) {}
 
-public function execute(string $code): ?AgentPromptData
-{
+    public function execute(string $code): ?AgentPromptData
+    {
         return $this->agent->findSpecialistByCode($code);
-}
+    }
 }

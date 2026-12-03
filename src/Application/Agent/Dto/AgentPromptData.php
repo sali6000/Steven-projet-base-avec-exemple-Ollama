@@ -17,6 +17,5 @@ final readonly class AgentPromptData
         public array $personalities,
         public array $rules,
         public array $contexts,
-    ) {
-    }
+    ) {}
 }

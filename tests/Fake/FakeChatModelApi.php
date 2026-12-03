@@ -9,9 +9,7 @@ final class FakeChatModelApi implements ChatModelApiInterface
     /** @var list<array{model: string, prompt: string, question: string}> */
     public array $calls = [];
 
-    public function __construct(private readonly string $answer = 'réponse de test')
-    {
-    }
+    public function __construct(private readonly string $answer = 'réponse de test') {}
 
     public function ask(string $modelAi, string $prompt, string $question): string
     {

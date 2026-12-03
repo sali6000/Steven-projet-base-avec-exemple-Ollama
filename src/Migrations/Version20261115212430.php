@@ -21,7 +21,7 @@ final class Version20261115212430 extends AbstractMigration
 
         if ($conversationCount > 0 && count($modelIds) !== 1) {
             throw new \RuntimeException(
-                'Existing conversations need an explicit model assignment before this migration can run.'
+                'Existing conversations need an explicit model assignment before this migration can run.',
             );
         }
 
@@ -37,7 +37,7 @@ final class Version20261115212430 extends AbstractMigration
         $this->addSql('ALTER TABLE chat_conversation ALTER model_id SET NOT NULL');
         $this->addSql('CREATE INDEX idx_chat_conversation_model_id ON chat_conversation (model_id)');
         $this->addSql(
-            'ALTER TABLE chat_conversation ADD CONSTRAINT fk_chat_conversation_model_id FOREIGN KEY (model_id) REFERENCES model (id) NOT DEFERRABLE INITIALLY IMMEDIATE'
+            'ALTER TABLE chat_conversation ADD CONSTRAINT fk_chat_conversation_model_id FOREIGN KEY (model_id) REFERENCES model (id) NOT DEFERRABLE INITIALLY IMMEDIATE',
         );
     }
 

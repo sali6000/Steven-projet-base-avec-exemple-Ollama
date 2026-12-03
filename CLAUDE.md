@@ -42,9 +42,11 @@ Règles :
 - Un concept en référence un autre par son identité (ex. ModelVersion), pas par l'objet.
 
 ## Commandes (tout passe par Docker, jamais php/composer en direct)
-- `docker compose exec php composer qa` : PHPStan (niveau 6) + Deptrac + PHPUnit.
-  Doit être vert avant chaque commit.
-- `docker compose exec php composer phpstan | deptrac | test` : un outil seul.
+- `docker compose exec php composer qa` : PHP-CS-Fixer (vérification seule) +
+  PHPStan (niveau 6) + Deptrac + PHPUnit. Doit être vert avant chaque commit.
+- `docker compose exec php composer cs | phpstan | deptrac | test` : un outil seul.
+- `docker compose exec php composer cs:fix` : corrige le style (à lancer
+  soi-même, jamais par `qa`).
 
 ## Tests
 - `tests/` reflète `src/`. Les faux en mémoire sont dans `tests/Fake/`.
@@ -55,7 +57,7 @@ Règles :
 - Classes en anglais ; `final readonly` pour les DTO et value objects.
 - Aucune logique métier dans les contrôleurs.
 - Exceptions dédiées par cas d'erreur, jamais de `\RuntimeException` générique.
-- Style de code : PSR-1, PSR-4 et PER Coding Style (contrôle par PHP-CS-Fixer,
-  à installer).
+- Style de code : PSR-1, PSR-4 et PER Coding Style (`@PER-CS`, contrôlé par
+  PHP-CS-Fixer, configuration dans `.php-cs-fixer.dist.php`).
 - Frontend (Twig, assets, CSS) : pas encore en place. Définir ses conventions
   avant d'écrire du code.

@@ -55,7 +55,7 @@ final class SendMessageToAgentsTest extends TestCase
 
         self::assertSame(
             ['me', 'agent', 'agent'],
-            array_map(static fn (ChatMessage $message): string => $message->author, $saved),
+            array_map(static fn(ChatMessage $message): string => $message->author, $saved),
         );
 
         self::assertCount(3, $saved);
@@ -124,8 +124,8 @@ final class SendMessageToAgentsTest extends TestCase
     {
         return new AgentPromptData(
             agentId: $id,
-            name: 'Agent '.$id,
-            jobs: [new AgentJobPromptData($jobName, 'description', 'Tu es '.$jobName)],
+            name: 'Agent ' . $id,
+            jobs: [new AgentJobPromptData($jobName, 'description', 'Tu es ' . $jobName)],
             personalities: [new AgentPersonalityPromptData('prudent', 'Reste prudent.')],
             rules: ['Sois bref'],
             contexts: ['Contexte de test'],

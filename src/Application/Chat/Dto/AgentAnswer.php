@@ -9,6 +9,5 @@ final readonly class AgentAnswer
     public function __construct(
         public AgentPromptData $agent,
         public string $answer,
-    ) {
-    }
+    ) {}
 }

@@ -16,8 +16,7 @@ final class ChatController extends AbstractController
     public function index(
         Request $request,
         SendMessageToAgents $sendMessageToAgents,
-    ): Response
-    {
+    ): Response {
         // Créer le formulaire approprié
         $form = $this->createForm(ChatType::class, new ChatMessageFormModel());
         $form->handleRequest($request);
@@ -30,7 +29,7 @@ final class ChatController extends AbstractController
 
             $results = $sendMessageToAgents->execute(6, $question, ['agent_test', 'orne']);
         }
-  
+
         return $this->render('chat/index.html.twig', [
             'form' => $form,
             'results' => $results ?? [],
