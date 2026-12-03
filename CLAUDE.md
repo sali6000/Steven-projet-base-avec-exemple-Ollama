@@ -52,6 +52,9 @@ Règles :
 ## Tests
 - `tests/` reflète `src/`. Les faux en mémoire sont dans `tests/Fake/`.
 - Les cas d'usage se testent sans base ni réseau, avec ces faux.
+- Les contrôleurs se testent avec `WebTestCase` : en environnement de test,
+  les ports sont branchés sur ces mêmes faux (`when@test` dans
+  `config/services.yaml`).
 - Structure : préparer, agir, vérifier. Un test décrit un comportement.
 
 ## Conventions

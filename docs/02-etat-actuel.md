@@ -15,39 +15,47 @@
   définit la règle ; les erreurs HTTP d'Ollama sont traduites en exceptions du
   port (`ChatModelException`). Seule une migration déjà exécutée garde un
   `\RuntimeException` (historique figé).
-- Tests : SendMessageToAgents (faux en mémoire), ModelVersion et
-  OllamaChatClient (MockHttpClient, sans réseau).
+- Contrôleur : route `/conversations/{id}` (404 si inconnue), codes d'agents
+  dans le paramètre `app.chat.agent_codes`, indisponibilité du modèle affichée
+  avec un statut 503. Une question vide est refusée (422) au lieu d'une
+  erreur 500.
+- Tests : SendMessageToAgents (faux en mémoire), ModelVersion,
+  OllamaChatClient (MockHttpClient, sans réseau) et ChatController
+  (WebTestCase ; en environnement de test, les ports sont branchés sur les
+  faux, voir `when@test` dans `config/services.yaml`).
 - Mises à jour de sécurité Symfony et Twig appliquées (`composer audit` :
   aucune vulnérabilité connue au 3 décembre 2026).
 
 ## À faire (ordre proposé, à valider)
-1. Contrôleur : `ChatController` fixe en dur la conversation 6 et les agents
-   ('agent_test', 'orne') et n'attrape aucune exception (erreur 500).
-2. Tests manquants : GetConversationById, GetAgentByCode, ChatController
-   (test fonctionnel), et repositories Doctrine avec une vraie base.
-3. Horloge injectée (PSR-20) à la place de `new \DateTimeImmutable()` dans
+1. Tests manquants : GetConversationById, GetAgentByCode, et repositories
+   Doctrine avec une vraie base.
+2. Horloge injectée (PSR-20) à la place de `new \DateTimeImmutable()` dans
    les cas d'usage.
-4. Id d'une conversation non encore persistée (ChatConversation::$id est un
+3. Id d'une conversation non encore persistée (ChatConversation::$id est un
    int obligatoire).
-5. Modèle de Domain pour Agent (l'interface renvoie aujourd'hui un DTO).
-6. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
-7. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
+4. Modèle de Domain pour Agent (l'interface renvoie aujourd'hui un DTO).
+5. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
+6. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
    est copié d'une page de contact d'un autre site (textes, classes CSS,
    flashes inutilisés, HTML invalide ligne 42) : à réécrire une fois les
-   conventions posées.
-8. Renommer Personnality en Personality, et passer en camelCase les
+   conventions posées. `/` répond 404 : une page d'accueil (liste des
+   conversations) reste à créer.
+7. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-9. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
+8. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
    (src/Controller, src/Migrations), nom et description du squelette dans
    `composer.json`, exclusions DTO une à une dans `config/services.yaml`,
    `EntityManagerInterface` redondant dans ChatMessageRepository, classes
    non `final` (ChatType, repositories), `Model::removeChatConversation()`
    inutilisée et inutilisable (sa garde se déclenche toujours).
-10. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
-    PHPUnit et Doctrine commentées) ; rien ne garantit côté dépôt un `qa`
-    vert avant fusion.
+9. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
+   PHPUnit et Doctrine commentées) ; rien ne garantit côté dépôt un `qa`
+   vert avant fusion.
 
 ## À vérifier
 - Emplacement des migrations (src/Migrations) ; ni elles ni `Kernel.php`
   n'appartiennent à une couche Deptrac.
+- Quand le modèle échoue, la question reste enregistrée sans réponse
+  (SendMessageToAgents la sauvegarde avant d'interroger les agents) :
+  comportement à confirmer ou à changer.

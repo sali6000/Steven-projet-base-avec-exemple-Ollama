@@ -7,6 +7,8 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Agents interrogés pour chaque message du chat (codes de la table agent).
+    app.chat.agent_codes: ['agent_test', 'orne']
 
 services:
     # default configuration for services in *this* file
@@ -32,3 +34,21 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+# En test, les ports sont branchés sur les faux en mémoire de tests/Fake :
+# l'application tourne sans base ni Ollama.
+when@test:
+    services:
+        _defaults:
+            autowire: true
+            public: true
+
+        App\Tests\Fake\InMemoryAgentRepository: ~
+        App\Tests\Fake\InMemoryChatConversationRepository: ~
+        App\Tests\Fake\InMemoryChatMessageRepository: ~
+        App\Tests\Fake\FakeChatModelApi: ~
+
+        App\Application\Agent\Interface\AgentRepositoryInterface: '@App\Tests\Fake\InMemoryAgentRepository'
+        App\Application\Chat\Interface\ChatConversationRepositoryInterface: '@App\Tests\Fake\InMemoryChatConversationRepository'
+        App\Application\Chat\Interface\ChatMessageRepositoryInterface: '@App\Tests\Fake\InMemoryChatMessageRepository'
+        App\Application\Chat\Interface\ChatModelApiInterface: '@App\Tests\Fake\FakeChatModelApi'
