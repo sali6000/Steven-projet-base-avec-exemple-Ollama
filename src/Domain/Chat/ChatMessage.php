@@ -7,8 +7,8 @@ namespace App\Domain\Chat;
 /**
  * OBJET MÉTIER : un message de conversation, question ou réponse.
  *
- * Rôle : porter le texte, son auteur ('me' pour l'utilisateur, 'agent' pour
- * une réponse) et sa date.
+ * Rôle : porter le texte, son auteur (MessageAuthor : l'utilisateur ou un
+ * agent) et sa date.
  *
  * Couche : Domain. Créé par : SendMessageToAgents.
  * Enregistré par : ChatMessageRepository.
@@ -23,7 +23,7 @@ final readonly class ChatMessage
 {
     public function __construct(
         public string $content,
-        public string $author,
+        public MessageAuthor $author,
         public \DateTimeImmutable $createdAt,
         public int $conversationId,
         public ?int $agentId = null,

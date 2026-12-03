@@ -9,6 +9,7 @@ use App\Domain\Agent\Agent;
 use App\Domain\Agent\Job;
 use App\Domain\Chat\ChatConversation;
 use App\Domain\Chat\ChatMessage;
+use App\Domain\Chat\MessageAuthor;
 use App\Domain\Chat\ModelVersion;
 use App\Tests\Fake\FakeChatModelApi;
 use App\Tests\Fake\InMemoryAgentRepository;
@@ -103,8 +104,8 @@ final class ChatControllerTest extends WebTestCase
         // Comportement actuel : la question est enregistrée avant d'interroger
         // les agents (voir « À vérifier » dans docs/02-etat-actuel.md).
         self::assertSame(
-            ['me'],
-            array_map(static fn(ChatMessage $message): string => $message->author, $this->messages->all()),
+            [MessageAuthor::User],
+            array_map(static fn(ChatMessage $message): MessageAuthor => $message->author, $this->messages->all()),
         );
     }
 

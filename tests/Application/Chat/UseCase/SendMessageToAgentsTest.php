@@ -12,6 +12,7 @@ use App\Domain\Agent\Job;
 use App\Domain\Agent\Personality;
 use App\Domain\Chat\ChatConversation;
 use App\Domain\Chat\ChatMessage;
+use App\Domain\Chat\MessageAuthor;
 use App\Domain\Chat\ModelVersion;
 use App\Tests\Fake\FakeChatModelApi;
 use App\Tests\Fake\InMemoryAgentRepository;
@@ -72,19 +73,19 @@ final class SendMessageToAgentsTest extends TestCase
         $saved = $this->messages->all();
 
         self::assertSame(
-            ['me', 'agent', 'agent'],
-            array_map(static fn(ChatMessage $message): string => $message->author, $saved),
+            [MessageAuthor::User, MessageAuthor::Agent, MessageAuthor::Agent],
+            array_map(static fn(ChatMessage $message): MessageAuthor => $message->author, $saved),
         );
 
         self::assertCount(3, $saved);
 
-        self::assertSame('me', $saved[0]->author);
+        self::assertSame(MessageAuthor::User, $saved[0]->author);
         self::assertSame('Bonjour', $saved[0]->content);
 
-        self::assertSame('agent', $saved[1]->author);
+        self::assertSame(MessageAuthor::Agent, $saved[1]->author);
         self::assertSame(10, $saved[1]->agentId);
 
-        self::assertSame('agent', $saved[2]->author);
+        self::assertSame(MessageAuthor::Agent, $saved[2]->author);
         self::assertSame(20, $saved[2]->agentId);
     }
 

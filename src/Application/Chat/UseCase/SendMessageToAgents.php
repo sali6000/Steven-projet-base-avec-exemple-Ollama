@@ -13,6 +13,7 @@ use App\Application\Chat\Interface\ChatConversationRepositoryInterface;
 use App\Application\Chat\Interface\ChatMessageRepositoryInterface;
 use App\Application\Chat\Interface\ChatModelApiInterface;
 use App\Domain\Chat\ChatMessage;
+use App\Domain\Chat\MessageAuthor;
 use Psr\Clock\ClockInterface;
 
 /**
@@ -80,7 +81,7 @@ final class SendMessageToAgents
         // 2. La question est enregistrée AVANT d'interroger les agents. Si le
         //    modèle échoue ensuite, elle reste donc en base sans réponse :
         //    comportement à confirmer (voir « À vérifier », docs/02-etat-actuel.md).
-        $this->saveMessage($conversation->id, $content, author: 'me');
+        $this->saveMessage($conversation->id, $content, author: MessageAuthor::User);
 
         $results = [];
 
@@ -89,7 +90,7 @@ final class SendMessageToAgents
         foreach ($agents as $agent) {
             $answer = $this->ai->ask($conversation->modelVersion->value, $agent->systemPrompt(), $content);
 
-            $this->saveMessage($conversation->id, $answer, 'agent', $agent->id);
+            $this->saveMessage($conversation->id, $answer, MessageAuthor::Agent, $agent->id);
 
             $results[] = new AgentAnswer($agent, $answer);
         }
@@ -104,7 +105,7 @@ final class SendMessageToAgents
     private function saveMessage(
         int $conversationId,
         string $content,
-        string $author,
+        MessageAuthor $author,
         ?int $agentId = null,
     ): void {
         $message = new ChatMessage(

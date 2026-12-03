@@ -66,9 +66,9 @@ Le cas d'usage travaille dans cet ordre, et l'ordre compte :
    existe-t-il ? Si non, il s'arrête avec une exception dédiée
    (`ConversationNotFoundException`, `AgentNotFoundException`) **avant**
    d'avoir enregistré quoi que ce soit.
-2. **Enregistrer votre question** (auteur `me`).
+2. **Enregistrer votre question** (auteur `MessageAuthor::User`, écrit `me` en base).
 3. **Pour chaque agent** : construire son prompt, interroger le modèle,
-   enregistrer la réponse (auteur `agent`).
+   enregistrer la réponse (auteur `MessageAuthor::Agent`, écrit `agent` en base).
 4. **Renvoyer** la liste des réponses (`AgentAnswer`) au contrôleur.
 
 Le cas d'usage ne sait pas *comment* on lit la base ou appelle Ollama. Il

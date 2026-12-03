@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence\Doctrine\Entity;
 
+use App\Domain\Chat\MessageAuthor;
 use App\Infrastructure\Persistence\Doctrine\Repository\ChatMessageRepository;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -32,15 +33,16 @@ class ChatMessage
     #[ORM\Column(type: 'text')]
     private string $content;
 
-    #[ORM\Column(length: 50)]
-    private string $author;
+    // enumType : Doctrine convertit lui-même l'enum en texte à l'écriture
+    // ('me', 'agent') et le texte en enum à la lecture. La colonne reste un
+    // VARCHAR(50) : aucune migration, et les anciens messages restent lisibles.
+    #[ORM\Column(length: 50, enumType: MessageAuthor::class)]
+    private MessageAuthor $author;
 
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
-    // `author` vaut 'me' (utilisateur) ou 'agent' : un enum est envisagé
-    // (docs/02-etat-actuel.md). L'agent est null pour une question de
-    // l'utilisateur. La conversation est nullable en base, bien qu'un message
+    // L'agent est null pour une question de l'utilisateur. La conversation est nullable en base, bien qu'un message
     // en ait toujours une en pratique.
     #[ORM\ManyToOne(inversedBy: 'chatMessages')]
     private ?ChatConversation $conversation = null;
@@ -65,12 +67,12 @@ class ChatMessage
         return $this;
     }
 
-    public function getAuthor(): string
+    public function getAuthor(): MessageAuthor
     {
         return $this->author;
     }
 
-    public function setAuthor(string $author): static
+    public function setAuthor(MessageAuthor $author): static
     {
         $this->author = $author;
 
