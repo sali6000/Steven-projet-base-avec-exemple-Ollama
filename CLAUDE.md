@@ -28,7 +28,8 @@ ce qui manque).
 
 ## Architecture (src/)
 - `Domain/` : PHP pur, aucune dépendance (ni Doctrine, ni Symfony).
-  Objets métier et value objects (ex. ModelVersion).
+  Objets métier et value objects (ex. Agent, qui construit son prompt système ;
+  ModelVersion).
 - `Application/` : cas d'usage (`UseCase/`), ports (`Interface/`), DTO (`Dto/`),
   exceptions (`Exception/`).
   Ne dépend que de `Domain/` et des interfaces PSR (standards sans

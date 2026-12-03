@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Application\Chat\Dto;
 
-use App\Application\Agent\Dto\AgentPromptData;
+use App\Domain\Agent\Agent;
 
 final readonly class AgentAnswer
 {
     public function __construct(
-        public AgentPromptData $agent,
+        public Agent $agent,
         public string $answer,
     ) {}
 }

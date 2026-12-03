@@ -27,9 +27,6 @@ services:
         resource: '../src/'
         exclude:
             - '../src/Domain/'
-            - '../src/Application/Agent/Dto/AgentPromptData.php'
-            - '../src/Application/Agent/Dto/AgentJobPromptData.php'
-            - '../src/Application/Agent/Dto/AgentPersonalityPromptData.php'
             - '../src/Form/Model/'
 
     # add more service definitions when explicit configuration is needed

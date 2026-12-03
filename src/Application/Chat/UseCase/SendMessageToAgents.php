@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Application\Chat\UseCase;
 
-use App\Application\Agent\Dto\AgentJobPromptData;
-use App\Application\Agent\Dto\AgentPersonalityPromptData;
 use App\Application\Agent\Exception\AgentNotFoundException;
 use App\Application\Agent\Interface\AgentRepositoryInterface;
 use App\Application\Chat\Dto\AgentAnswer;
@@ -48,7 +46,7 @@ final class SendMessageToAgents
 
         $agents = [];
         foreach ($agentCodes as $agentCode) {
-            $agent = $this->agents->findSpecialistByCode($agentCode);
+            $agent = $this->agents->findByCode($agentCode);
             if ($agent === null) {
                 throw AgentNotFoundException::withCode($agentCode);
             }
@@ -61,31 +59,9 @@ final class SendMessageToAgents
         $results = [];
 
         foreach ($agents as $agent) {
-            $prompt = sprintf(
-                "Tu es un spécialiste : %s.\n"
-                . "Ta mission : %s.\n"
-                . "Ton style de réponse : %s.\n"
-                . "Règles supplémentaires : %s.\n\n"
-                . "Contexte de l'utilisateur : %s",
-                implode(', ', array_map(
-                    fn(AgentJobPromptData $job): string => $job->name,
-                    $agent->jobs,
-                )),
-                implode(', ', array_map(
-                    fn(AgentJobPromptData $job): string => $job->prompt,
-                    $agent->jobs,
-                )),
-                implode(', ', array_map(
-                    fn(AgentPersonalityPromptData $personality): string => $personality->prompt,
-                    $agent->personalities,
-                )),
-                implode(', ', $agent->rules),
-                implode(', ', $agent->contexts),
-            );
+            $answer = $this->ai->ask($conversation->modelVersion->value, $agent->systemPrompt(), $content);
 
-            $answer = $this->ai->ask($conversation->modelVersion->value, $prompt, $content);
-
-            $this->saveMessage($conversation->id, $answer, 'agent', $agent->agentId);
+            $this->saveMessage($conversation->id, $answer, 'agent', $agent->id);
 
             $results[] = new AgentAnswer($agent, $answer);
         }

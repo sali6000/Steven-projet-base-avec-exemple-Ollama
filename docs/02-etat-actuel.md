@@ -27,28 +27,30 @@
 - Heure courante injectée (PSR-20 `ClockInterface`, implémentée par
   symfony/clock ; `MockClock` dans les tests). L'Application est autorisée à
   dépendre des interfaces PSR, couche `Psr` déclarée dans deptrac.yaml.
+- Agent modélisé dans le Domain (`Agent`, `Job`, `Personality`) : la
+  construction du prompt système y vit et est testée au caractère près ; les
+  DTO `Application/Agent/Dto` ont disparu.
 - Mises à jour de sécurité Symfony et Twig appliquées (`composer audit` :
   aucune vulnérabilité connue au 3 décembre 2026).
 
 ## À faire (ordre proposé, à valider)
-1. Modèle de Domain pour Agent (l'interface renvoie aujourd'hui un DTO).
-2. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
-3. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
+1. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
+2. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
    est copié d'une page de contact d'un autre site (textes, classes CSS,
    flashes inutilisés, HTML invalide ligne 42) : à réécrire une fois les
    conventions posées. `/` répond 404 : une page d'accueil (liste des
    conversations) reste à créer. Créer une conversation appliquera la
    décision d'identité UUID v7 (voir docs/01-vision.md).
-4. Renommer Personnality en Personality, et passer en camelCase les
+3. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-5. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
+4. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
    (src/Controller, src/Migrations), nom et description du squelette dans
-   `composer.json`, exclusions DTO une à une dans `config/services.yaml`,
-   `EntityManagerInterface` redondant dans ChatMessageRepository, classes
-   non `final` (ChatType, repositories), `Model::removeChatConversation()`
-   inutilisée et inutilisable (sa garde se déclenche toujours).
-6. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
+   `composer.json`, `EntityManagerInterface` redondant dans
+   ChatMessageRepository, classes non `final` (ChatType, repositories),
+   `Model::removeChatConversation()` inutilisée et inutilisable (sa garde se
+   déclenche toujours).
+5. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
    PHPUnit et Doctrine commentées) ; rien ne garantit côté dépôt un `qa`
    vert avant fusion. La CI devra aussi créer et migrer la base de test.
 
@@ -58,3 +60,6 @@
 - Quand le modèle échoue, la question reste enregistrée sans réponse
   (SendMessageToAgents la sauvegarde avant d'interroger les agents) :
   comportement à confirmer ou à changer.
+- `isActive` (Agent, Job, Personnality, Instruction, Context) n'est lu nulle
+  part : un agent désactivé répond quand même, et ses éléments inactifs
+  entrent dans son prompt. Bug ou colonne inutile, à trancher.

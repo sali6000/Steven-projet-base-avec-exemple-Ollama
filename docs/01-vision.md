@@ -28,5 +28,8 @@ faire et logique d'intégration doivent rester exemplaires et conventionnelles.
   d'usage de création de conversation, avec une migration de
   `chat_conversation.id` et de la clé étrangère de `chat_message`. Rien ne
   crée de conversation aujourd'hui : le faire avant serait du code inutilisé.
+- Décidé : Agent est un objet du Domain (avec Job et Personality) qui porte
+  la règle métier principale, la construction de son prompt système
+  (`Agent::systemPrompt()`).
 - Encore ouverts : ModelVersion ou identifiant stable pour désigner un modèle ;
-  second fournisseur d'IA ; modèle de Domain pour Agent ; frontend (à définir).
+  second fournisseur d'IA ; frontend (à définir).

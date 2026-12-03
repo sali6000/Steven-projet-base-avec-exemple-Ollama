@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Application\Agent\UseCase;
 
-use App\Application\Agent\Dto\AgentPromptData;
 use App\Application\Agent\Interface\AgentRepositoryInterface;
+use App\Domain\Agent\Agent;
 
 final class GetAgentByCode
 {
@@ -13,8 +13,8 @@ final class GetAgentByCode
         private AgentRepositoryInterface $agent,
     ) {}
 
-    public function execute(string $code): ?AgentPromptData
+    public function execute(string $code): ?Agent
     {
-        return $this->agent->findSpecialistByCode($code);
+        return $this->agent->findByCode($code);
     }
 }

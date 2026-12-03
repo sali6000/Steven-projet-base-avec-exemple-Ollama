@@ -4,30 +4,30 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence\Doctrine\Repository;
 
-use App\Application\Agent\Dto\AgentJobPromptData;
-use App\Application\Agent\Dto\AgentPersonalityPromptData;
-use App\Application\Agent\Dto\AgentPromptData;
 use App\Application\Agent\Interface\AgentRepositoryInterface;
-use App\Infrastructure\Persistence\Doctrine\Entity\Agent;
+use App\Domain\Agent\Agent;
+use App\Domain\Agent\Job;
+use App\Domain\Agent\Personality;
+use App\Infrastructure\Persistence\Doctrine\Entity\Agent as DoctrineAgent;
 use App\Infrastructure\Persistence\Doctrine\Entity\Context;
 use App\Infrastructure\Persistence\Doctrine\Entity\Instruction;
-use App\Infrastructure\Persistence\Doctrine\Entity\Job;
+use App\Infrastructure\Persistence\Doctrine\Entity\Job as DoctrineJob;
 use App\Infrastructure\Persistence\Doctrine\Entity\Personnality;
 use App\Infrastructure\Persistence\Doctrine\Exception\MissingIdentifierException;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Agent>
+ * @extends ServiceEntityRepository<DoctrineAgent>
  */
 final class AgentRepository extends ServiceEntityRepository implements AgentRepositoryInterface
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Agent::class);
+        parent::__construct($registry, DoctrineAgent::class);
     }
 
-    public function findSpecialistByCode(string $code): ?AgentPromptData
+    public function findByCode(string $code): ?Agent
     {
         $agent = $this->findOneBy(['code' => $code]);
 
@@ -35,19 +35,19 @@ final class AgentRepository extends ServiceEntityRepository implements AgentRepo
             return null;
         }
 
-        return new AgentPromptData(
-            agentId: $agent->getId()
-                ?? throw MissingIdentifierException::forEntity(Agent::class),
+        return new Agent(
+            id: $agent->getId()
+                ?? throw MissingIdentifierException::forEntity(DoctrineAgent::class),
             name: $agent->getName(),
             jobs: array_values($agent->getJob()->map(
-                fn(Job $job): AgentJobPromptData => new AgentJobPromptData(
+                fn(DoctrineJob $job): Job => new Job(
                     name: $job->getName(),
                     description: $job->getDescription(),
                     prompt: $job->getPrompt(),
                 ),
             )->toArray()),
             personalities: array_values($agent->getPersonnality()->map(
-                fn(Personnality $personnality): AgentPersonalityPromptData => new AgentPersonalityPromptData(
+                fn(Personnality $personnality): Personality => new Personality(
                     name: $personnality->getName(),
                     prompt: $personnality->getPrompt(),
                 ),

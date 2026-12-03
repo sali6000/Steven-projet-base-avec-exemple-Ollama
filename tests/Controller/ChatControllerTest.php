@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
-use App\Application\Agent\Dto\AgentJobPromptData;
-use App\Application\Agent\Dto\AgentPromptData;
 use App\Application\Chat\Exception\InvalidChatModelResponseException;
+use App\Domain\Agent\Agent;
+use App\Domain\Agent\Job;
 use App\Domain\Chat\ChatConversation;
 use App\Domain\Chat\ChatMessage;
 use App\Domain\Chat\ModelVersion;
@@ -122,12 +122,12 @@ final class ChatControllerTest extends WebTestCase
         return $service;
     }
 
-    private function anAgent(int $id, string $jobName): AgentPromptData
+    private function anAgent(int $id, string $jobName): Agent
     {
-        return new AgentPromptData(
-            agentId: $id,
+        return new Agent(
+            id: $id,
             name: 'Agent ' . $id,
-            jobs: [new AgentJobPromptData($jobName, 'description', 'Tu es ' . $jobName)],
+            jobs: [new Job($jobName, 'description', 'Tu es ' . $jobName)],
             personalities: [],
             rules: [],
             contexts: [],

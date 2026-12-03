@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Application\Chat\UseCase;
 
-use App\Application\Agent\Dto\AgentJobPromptData;
-use App\Application\Agent\Dto\AgentPersonalityPromptData;
-use App\Application\Agent\Dto\AgentPromptData;
 use App\Application\Agent\Exception\AgentNotFoundException;
 use App\Application\Chat\Exception\ConversationNotFoundException;
 use App\Application\Chat\UseCase\SendMessageToAgents;
+use App\Domain\Agent\Agent;
+use App\Domain\Agent\Job;
+use App\Domain\Agent\Personality;
 use App\Domain\Chat\ChatConversation;
 use App\Domain\Chat\ChatMessage;
 use App\Domain\Chat\ModelVersion;
@@ -89,17 +89,18 @@ final class SendMessageToAgentsTest extends TestCase
         );
     }
 
-    public function testAsksTheModelOfTheConversation(): void
+    public function testAsksTheModelOfTheConversationWithTheAgentSystemPrompt(): void
     {
         $this->conversations->add($this->aConversation(1));
-        $this->agents->add('dev', $this->anAgent(10, 'Développeur web'));
+        $agent = $this->anAgent(10, 'Développeur web');
+        $this->agents->add('dev', $agent);
 
         $this->useCase->execute(1, 'Bonjour', ['dev']);
 
         self::assertCount(1, $this->ai->calls);
         self::assertSame('qwen3.5:0.8b', $this->ai->calls[0]['model']);
         self::assertSame('Bonjour', $this->ai->calls[0]['question']);
-        self::assertStringContainsString('Développeur web', $this->ai->calls[0]['prompt']);
+        self::assertSame($agent->systemPrompt(), $this->ai->calls[0]['prompt']);
     }
 
     public function testFailsWhenTheConversationDoesNotExist(): void
@@ -139,13 +140,13 @@ final class SendMessageToAgentsTest extends TestCase
         );
     }
 
-    private function anAgent(int $id, string $jobName): AgentPromptData
+    private function anAgent(int $id, string $jobName): Agent
     {
-        return new AgentPromptData(
-            agentId: $id,
+        return new Agent(
+            id: $id,
             name: 'Agent ' . $id,
-            jobs: [new AgentJobPromptData($jobName, 'description', 'Tu es ' . $jobName)],
-            personalities: [new AgentPersonalityPromptData('prudent', 'Reste prudent.')],
+            jobs: [new Job($jobName, 'description', 'Tu es ' . $jobName)],
+            personalities: [new Personality('prudent', 'Reste prudent.')],
             rules: ['Sois bref'],
             contexts: ['Contexte de test'],
         );
