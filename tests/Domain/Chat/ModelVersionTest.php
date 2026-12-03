@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Chat;
 
+use App\Domain\Chat\Exception\InvalidModelVersionException;
 use App\Domain\Chat\ModelVersion;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -20,7 +21,7 @@ final class ModelVersionTest extends TestCase
     #[DataProvider('blankValues')]
     public function testRejectsBlankValue(string $blank): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidModelVersionException::class);
 
         new ModelVersion($blank);
     }

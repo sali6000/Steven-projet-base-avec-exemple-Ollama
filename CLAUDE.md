@@ -29,7 +29,8 @@ ce qui manque).
 ## Architecture (src/)
 - `Domain/` : PHP pur, aucune dépendance (ni Doctrine, ni Symfony).
   Objets métier et value objects (ex. ModelVersion).
-- `Application/` : cas d'usage (`UseCase/`), ports (`Interface/`), DTO (`Dto/`).
+- `Application/` : cas d'usage (`UseCase/`), ports (`Interface/`), DTO (`Dto/`),
+  exceptions (`Exception/`).
   Ne dépend que de `Domain/`.
 - `Infrastructure/` : adapters (`Persistence/Doctrine/{Entity,Repository,DataFixtures}`,
   `API/OllamaChatClient`). Seule couche autorisée à utiliser Doctrine.
@@ -57,6 +58,11 @@ Règles :
 - Classes en anglais ; `final readonly` pour les DTO et value objects.
 - Aucune logique métier dans les contrôleurs.
 - Exceptions dédiées par cas d'erreur, jamais de `\RuntimeException` générique.
+  Elles vivent dans `Exception/` de la couche qui définit la règle (Domain :
+  invariant métier ; Application : cas d'usage et ports ; Infrastructure :
+  détail technique) et se créent par un constructeur nommé
+  (`ConversationNotFoundException::withId()`). Un adapter traduit les
+  exceptions de sa bibliothèque en exceptions de son port.
 - Style de code : PSR-1, PSR-4 et PER Coding Style (`@PER-CS`, contrôlé par
   PHP-CS-Fixer, configuration dans `.php-cs-fixer.dist.php`).
 - `declare(strict_types=1)` dans tous les fichiers PHP (imposé par

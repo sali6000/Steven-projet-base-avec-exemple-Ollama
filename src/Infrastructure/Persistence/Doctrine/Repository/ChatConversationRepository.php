@@ -8,6 +8,7 @@ use App\Application\Chat\Interface\ChatConversationRepositoryInterface;
 use App\Domain\Chat\ChatConversation;
 use App\Domain\Chat\ModelVersion;
 use App\Infrastructure\Persistence\Doctrine\Entity\ChatConversation as DoctrineChatConversation;
+use App\Infrastructure\Persistence\Doctrine\Exception\MissingIdentifierException;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -31,7 +32,7 @@ final class ChatConversationRepository extends ServiceEntityRepository implement
 
         return new ChatConversation(
             id: $conversation->getId()
-                ?? throw new \LogicException('A persisted conversation must have an ID.'),
+                ?? throw MissingIdentifierException::forEntity(DoctrineChatConversation::class),
             title: $conversation->getTitle(),
             createdAt: $conversation->getCreatedAt(),
             modelVersion: new ModelVersion($conversation->getModel()->getVersion()),

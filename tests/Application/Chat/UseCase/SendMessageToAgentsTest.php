@@ -7,6 +7,8 @@ namespace App\Tests\Application\Chat\UseCase;
 use App\Application\Agent\Dto\AgentJobPromptData;
 use App\Application\Agent\Dto\AgentPersonalityPromptData;
 use App\Application\Agent\Dto\AgentPromptData;
+use App\Application\Agent\Exception\AgentNotFoundException;
+use App\Application\Chat\Exception\ConversationNotFoundException;
 use App\Application\Chat\UseCase\SendMessageToAgents;
 use App\Domain\Chat\ChatConversation;
 use App\Domain\Chat\ChatMessage;
@@ -92,7 +94,7 @@ final class SendMessageToAgentsTest extends TestCase
         try {
             $this->useCase->execute(99, 'Bonjour', ['dev']);
             self::fail('Une exception était attendue.');
-        } catch (\RuntimeException) {
+        } catch (ConversationNotFoundException) {
             self::assertSame([], $this->messages->all());
             self::assertSame([], $this->ai->calls);
         }
@@ -106,7 +108,7 @@ final class SendMessageToAgentsTest extends TestCase
         try {
             $this->useCase->execute(1, 'Bonjour', ['dev', 'inconnu']);
             self::fail('Une exception était attendue.');
-        } catch (\RuntimeException) {
+        } catch (AgentNotFoundException) {
             self::assertSame([], $this->messages->all());
             self::assertSame([], $this->ai->calls);
         }

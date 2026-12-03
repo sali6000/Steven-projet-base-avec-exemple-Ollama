@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence\Doctrine\Entity;
 
+use App\Infrastructure\Persistence\Doctrine\Exception\ConversationStillLinkedException;
 use App\Infrastructure\Persistence\Doctrine\Repository\ModelRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -166,7 +167,7 @@ class Model
     public function removeChatConversation(ChatConversation $chatConversation): static
     {
         if ($chatConversation->getModel() === $this) {
-            throw new \LogicException('A conversation must be assigned another model before it can be removed.');
+            throw ConversationStillLinkedException::toItsModel();
         }
 
         $this->chatConversations->removeElement($chatConversation);

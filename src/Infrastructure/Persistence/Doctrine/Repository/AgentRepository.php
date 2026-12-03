@@ -13,6 +13,7 @@ use App\Infrastructure\Persistence\Doctrine\Entity\Context;
 use App\Infrastructure\Persistence\Doctrine\Entity\Instruction;
 use App\Infrastructure\Persistence\Doctrine\Entity\Job;
 use App\Infrastructure\Persistence\Doctrine\Entity\Personnality;
+use App\Infrastructure\Persistence\Doctrine\Exception\MissingIdentifierException;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -36,7 +37,7 @@ final class AgentRepository extends ServiceEntityRepository implements AgentRepo
 
         return new AgentPromptData(
             agentId: $agent->getId()
-                ?? throw new \LogicException('A persisted agent must have an ID.'),
+                ?? throw MissingIdentifierException::forEntity(Agent::class),
             name: $agent->getName(),
             jobs: array_values($agent->getJob()->map(
                 fn(Job $job): AgentJobPromptData => new AgentJobPromptData(

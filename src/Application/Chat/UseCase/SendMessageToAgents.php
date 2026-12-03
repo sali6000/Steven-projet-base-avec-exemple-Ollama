@@ -6,8 +6,11 @@ namespace App\Application\Chat\UseCase;
 
 use App\Application\Agent\Dto\AgentJobPromptData;
 use App\Application\Agent\Dto\AgentPersonalityPromptData;
+use App\Application\Agent\Exception\AgentNotFoundException;
 use App\Application\Agent\Interface\AgentRepositoryInterface;
 use App\Application\Chat\Dto\AgentAnswer;
+use App\Application\Chat\Exception\ChatModelException;
+use App\Application\Chat\Exception\ConversationNotFoundException;
 use App\Application\Chat\Interface\ChatConversationRepositoryInterface;
 use App\Application\Chat\Interface\ChatMessageRepositoryInterface;
 use App\Application\Chat\Interface\ChatModelApiInterface;
@@ -25,6 +28,10 @@ final class SendMessageToAgents
     /**
      * @param list<string> $agentCodes
      * @return list<AgentAnswer>
+     *
+     * @throws ConversationNotFoundException
+     * @throws AgentNotFoundException
+     * @throws ChatModelException
      */
     public function execute(
         int $conversationId,
@@ -34,14 +41,14 @@ final class SendMessageToAgents
         // Charger et vérifier les éléments nécessaires avant d'enregistrer la question.
         $conversation = $this->conversations->findById($conversationId);
         if ($conversation === null) {
-            throw new \RuntimeException(sprintf('Conversation "%d" not found.', $conversationId));
+            throw ConversationNotFoundException::withId($conversationId);
         }
 
         $agents = [];
         foreach ($agentCodes as $agentCode) {
             $agent = $this->agents->findSpecialistByCode($agentCode);
             if ($agent === null) {
-                throw new \RuntimeException(sprintf('Agent "%s" not found.', $agentCode));
+                throw AgentNotFoundException::withCode($agentCode);
             }
 
             $agents[] = $agent;
