@@ -59,5 +59,7 @@ Règles :
 - Exceptions dédiées par cas d'erreur, jamais de `\RuntimeException` générique.
 - Style de code : PSR-1, PSR-4 et PER Coding Style (`@PER-CS`, contrôlé par
   PHP-CS-Fixer, configuration dans `.php-cs-fixer.dist.php`).
+- `declare(strict_types=1)` dans tous les fichiers PHP (imposé par
+  PHP-CS-Fixer) : aucune conversion implicite de types scalaires.
 - Frontend (Twig, assets, CSS) : pas encore en place. Définir ses conventions
   avant d'écrire du code.

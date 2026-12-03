@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Infrastructure\Persistence\Doctrine\DataFixtures;
 
 use App\Infrastructure\Persistence\Doctrine\Entity\Agent;
