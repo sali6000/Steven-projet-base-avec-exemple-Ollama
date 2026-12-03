@@ -31,25 +31,24 @@
   aucune vulnérabilité connue au 3 décembre 2026).
 
 ## À faire (ordre proposé, à valider)
-1. Id d'une conversation non encore persistée (ChatConversation::$id est un
-   int obligatoire).
-2. Modèle de Domain pour Agent (l'interface renvoie aujourd'hui un DTO).
-3. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
-4. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
+1. Modèle de Domain pour Agent (l'interface renvoie aujourd'hui un DTO).
+2. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
+3. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
    est copié d'une page de contact d'un autre site (textes, classes CSS,
    flashes inutilisés, HTML invalide ligne 42) : à réécrire une fois les
    conventions posées. `/` répond 404 : une page d'accueil (liste des
-   conversations) reste à créer.
-5. Renommer Personnality en Personality, et passer en camelCase les
+   conversations) reste à créer. Créer une conversation appliquera la
+   décision d'identité UUID v7 (voir docs/01-vision.md).
+4. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-6. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
+5. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
    (src/Controller, src/Migrations), nom et description du squelette dans
    `composer.json`, exclusions DTO une à une dans `config/services.yaml`,
    `EntityManagerInterface` redondant dans ChatMessageRepository, classes
    non `final` (ChatType, repositories), `Model::removeChatConversation()`
    inutilisée et inutilisable (sa garde se déclenche toujours).
-7. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
+6. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
    PHPUnit et Doctrine commentées) ; rien ne garantit côté dépôt un `qa`
    vert avant fusion. La CI devra aussi créer et migrer la base de test.
 

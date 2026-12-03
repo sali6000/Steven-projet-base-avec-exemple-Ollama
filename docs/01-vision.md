@@ -22,5 +22,11 @@ faire et logique d'intégration doivent rester exemplaires et conventionnelles.
 - Décidés : architecture hexagonale (Domain, Application, Infrastructure),
   mapper entre Domain et entités Doctrine, PHPStan niveau 6, Deptrac,
   PHPUnit avec faux en mémoire, tout via Docker.
+- Décidé, pas encore appliqué : l'identité d'une conversation sera un UUID v7
+  généré par l'application (symfony/uid), pour que le Domain puisse créer une
+  conversation avant qu'elle soit enregistrée. Appliqué avec le premier cas
+  d'usage de création de conversation, avec une migration de
+  `chat_conversation.id` et de la clé étrangère de `chat_message`. Rien ne
+  crée de conversation aujourd'hui : le faire avant serait du code inutilisé.
 - Encore ouverts : ModelVersion ou identifiant stable pour désigner un modèle ;
   second fournisseur d'IA ; modèle de Domain pour Agent ; frontend (à définir).
