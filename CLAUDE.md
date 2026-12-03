@@ -25,6 +25,9 @@ ce qui manque).
 - Ne jamais contourner un outil (baisser le niveau PHPStan, modifier
   deptrac.yaml, ignorer une erreur) pour obtenir un résultat vert.
 - Ne jamais lire ni modifier `.env`.
+- Pour chaque changement, explique-moi d'abord le pourquoi et attends ma
+  réponse avant de modifier. Ne fais jamais plusieurs changements à la fois.
+- Après chaque changement, pose-moi une question pour vérifier que j'ai compris.
 
 ## Architecture (src/)
 - `Domain/` : PHP pur, aucune dépendance (ni Doctrine, ni Symfony).
