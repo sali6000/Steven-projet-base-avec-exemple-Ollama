@@ -48,6 +48,9 @@ Règles :
 - `docker compose exec php composer cs | phpstan | deptrac | test` : un outil seul.
 - `docker compose exec php composer cs:fix` : corrige le style (à lancer
   soi-même, jamais par `qa`).
+- Base de test (une fois, puis après chaque nouvelle migration), requise par
+  `qa` : `docker compose exec php bin/console --env=test doctrine:database:create`
+  puis `docker compose exec php bin/console --env=test doctrine:migrations:migrate -n`.
 
 ## Tests
 - `tests/` reflète `src/`. Les faux en mémoire sont dans `tests/Fake/`.
@@ -55,6 +58,9 @@ Règles :
 - Les contrôleurs se testent avec `WebTestCase` : en environnement de test,
   les ports sont branchés sur ces mêmes faux (`when@test` dans
   `config/services.yaml`).
+- Les repositories Doctrine se testent contre la vraie base de test, chaque
+  test isolé dans une transaction annulée (dama/doctrine-test-bundle). Les
+  données sont créées dans le test, jamais par les fixtures.
 - Structure : préparer, agir, vérifier. Un test décrit un comportement.
 
 ## Conventions
