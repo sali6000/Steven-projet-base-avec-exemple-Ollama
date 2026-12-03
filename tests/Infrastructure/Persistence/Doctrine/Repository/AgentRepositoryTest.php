@@ -14,6 +14,13 @@ use App\Infrastructure\Persistence\Doctrine\Entity\Personnality;
 use App\Infrastructure\Persistence\Doctrine\Repository\AgentRepository;
 use App\Tests\Infrastructure\Persistence\Doctrine\DoctrineTestCase;
 
+/**
+ * TEST D'INTÉGRATION de AgentRepository : un agent lu en base devient un
+ * Domain\Agent\Agent complet (métiers, personnalités, règles, contextes).
+ *
+ * Contre la vraie base de test, isolé dans une transaction annulée (voir
+ * DoctrineTestCase).
+ */
 final class AgentRepositoryTest extends DoctrineTestCase
 {
     public function testTranslatesTheStoredAgentIntoTheDomain(): void

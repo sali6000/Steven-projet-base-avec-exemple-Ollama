@@ -18,8 +18,14 @@ use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
- * The whole HTTP stack, with the ports wired to the in-memory fakes
- * (see when@test in config/services.yaml): no database, no Ollama.
+ * TEST FONCTIONNEL de la page de chat : une vraie requête HTTP traverse
+ * toute l'application (routage, contrôleur, formulaire, cas d'usage,
+ * template), comme depuis un navigateur.
+ *
+ * Seuls les ports sont remplacés par les faux de tests/Fake (bloc
+ * `when@test` de config/services.yaml) : ni base, ni Ollama.
+ * WebTestCase fournit $client, un faux navigateur qui suit les formulaires
+ * et lit le HTML renvoyé.
  */
 final class ChatControllerTest extends WebTestCase
 {
@@ -30,7 +36,9 @@ final class ChatControllerTest extends WebTestCase
     protected function setUp(): void
     {
         $this->client = static::createClient();
-        // Keep the same container, hence the same fakes, across requests.
+        // Garder le même conteneur entre deux requêtes, donc les mêmes faux :
+        // sinon, les données préparées ici disparaîtraient à la requête
+        // suivante (askQuestion fait un GET puis un POST).
         $this->client->disableReboot();
 
         $this->service(InMemoryChatConversationRepository::class)->add(new ChatConversation(
@@ -40,7 +48,7 @@ final class ChatControllerTest extends WebTestCase
             modelVersion: new ModelVersion('qwen3.5:0.8b'),
         ));
 
-        // Codes from the app.chat.agent_codes parameter.
+        // Ces codes sont ceux du paramètre app.chat.agent_codes.
         $agents = $this->service(InMemoryAgentRepository::class);
         $agents->add('agent_test', $this->anAgent(10, 'Développeur web'));
         $agents->add('orne', $this->anAgent(20, 'Cuisinier'));
@@ -92,7 +100,8 @@ final class ChatControllerTest extends WebTestCase
 
         self::assertResponseStatusCodeSame(503);
         self::assertSelectorTextContains('body', 'Les agents IA ne sont pas disponibles');
-        // Current behavior: the question is saved before the agents are asked.
+        // Comportement actuel : la question est enregistrée avant d'interroger
+        // les agents (voir « À vérifier » dans docs/02-etat-actuel.md).
         self::assertSame(
             ['me'],
             array_map(static fn(ChatMessage $message): string => $message->author, $this->messages->all()),
@@ -108,6 +117,9 @@ final class ChatControllerTest extends WebTestCase
     }
 
     /**
+     * Récupère un service (un faux) dans le conteneur, avec son vrai type
+     * pour PHPStan : getContainer()->get() renvoie seulement « un objet ».
+     *
      * @template T of object
      *
      * @param class-string<T> $id

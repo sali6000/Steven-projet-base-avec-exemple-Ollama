@@ -9,6 +9,13 @@ use App\Domain\Chat\ModelVersion;
 use App\Infrastructure\Persistence\Doctrine\Repository\ChatConversationRepository;
 use App\Tests\Infrastructure\Persistence\Doctrine\DoctrineTestCase;
 
+/**
+ * TEST D'INTÉGRATION de ChatConversationRepository : une conversation lue en
+ * base devient un Domain\Chat\ChatConversation, avec la version de son modèle.
+ *
+ * Contre la vraie base de test, isolé dans une transaction annulée (voir
+ * DoctrineTestCase).
+ */
 final class ChatConversationRepositoryTest extends DoctrineTestCase
 {
     public function testTranslatesTheStoredConversationIntoTheDomain(): void

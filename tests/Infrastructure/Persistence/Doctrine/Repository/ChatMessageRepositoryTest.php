@@ -9,6 +9,13 @@ use App\Infrastructure\Persistence\Doctrine\Entity\ChatMessage as DoctrineChatMe
 use App\Infrastructure\Persistence\Doctrine\Repository\ChatMessageRepository;
 use App\Tests\Infrastructure\Persistence\Doctrine\DoctrineTestCase;
 
+/**
+ * TEST D'INTÉGRATION de ChatMessageRepository : un message du Domain est
+ * bien écrit en base, avec ses liens vers la conversation et l'agent.
+ *
+ * Contre la vraie base de test, isolé dans une transaction annulée (voir
+ * DoctrineTestCase).
+ */
 final class ChatMessageRepositoryTest extends DoctrineTestCase
 {
     public function testStoresAnAgentAnswerLinkedToItsConversationAndAgent(): void

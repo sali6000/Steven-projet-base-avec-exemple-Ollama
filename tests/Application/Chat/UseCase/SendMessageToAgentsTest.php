@@ -20,6 +20,18 @@ use App\Tests\Fake\InMemoryChatMessageRepository;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
+/**
+ * TEST DE CAS D'USAGE : SendMessageToAgents, le cœur du chat.
+ *
+ * Tous les ports sont remplacés par des faux de tests/Fake : le test tourne
+ * en quelques millisecondes, sans base ni Ollama, et peut lire ce que le cas
+ * d'usage a enregistré ou demandé au modèle.
+ * L'horloge est figée (MockClock) : la date des messages est connue
+ * d'avance, donc vérifiable.
+ *
+ * Le premier test est découpé en « Préparer / Agir / Vérifier » (convention
+ * de CLAUDE.md) ; les suivants suivent le même ordre.
+ */
 final class SendMessageToAgentsTest extends TestCase
 {
     private InMemoryAgentRepository $agents;

@@ -10,6 +10,10 @@ use App\Domain\Chat\ModelVersion;
 use App\Tests\Fake\InMemoryChatConversationRepository;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * TEST DE CAS D'USAGE : GetConversationById, avec un faux en mémoire à la
+ * place de la base.
+ */
 final class GetConversationByIdTest extends TestCase
 {
     private InMemoryChatConversationRepository $conversations;

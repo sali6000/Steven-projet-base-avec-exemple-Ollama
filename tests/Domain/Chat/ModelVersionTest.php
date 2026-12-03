@@ -9,6 +9,10 @@ use App\Domain\Chat\ModelVersion;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * TEST UNITAIRE du Domain : le value object ModelVersion refuse une version
+ * vide.
+ */
 final class ModelVersionTest extends TestCase
 {
     public function testExposesItsValue(): void
@@ -18,6 +22,8 @@ final class ModelVersionTest extends TestCase
         self::assertSame('qwen3.5:0.8b', $version->value);
     }
 
+    // DataProvider : PHPUnit lance ce test une fois par valeur fournie par
+    // blankValues(), chacune affichée sous son nom en cas d'échec.
     #[DataProvider('blankValues')]
     public function testRejectsBlankValue(string $blank): void
     {

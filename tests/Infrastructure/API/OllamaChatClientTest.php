@@ -12,6 +12,14 @@ use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
+/**
+ * TEST DE L'ADAPTER Ollama, sans Ollama.
+ *
+ * MockHttpClient remplace le vrai client HTTP : il renvoie la réponse
+ * préparée par le test (MockResponse) et garde la requête envoyée. On vérifie
+ * ainsi le format envoyé à Ollama, et la traduction de chaque erreur
+ * technique (réseau, HTTP, JSON) en exception du port.
+ */
 final class OllamaChatClientTest extends TestCase
 {
     public function testSendsTheConversationAndReturnsTheAnswer(): void

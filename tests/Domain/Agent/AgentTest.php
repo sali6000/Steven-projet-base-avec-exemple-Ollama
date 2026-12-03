@@ -9,6 +9,13 @@ use App\Domain\Agent\Job;
 use App\Domain\Agent\Personality;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * TEST UNITAIRE du Domain : le prompt système construit par Agent.
+ *
+ * Le texte exact du prompt est vérifié mot pour mot : il conditionne les
+ * réponses de l'IA, donc tout changement doit être voulu, et se voir ici.
+ * PHP pur : aucun faux, aucune base, rien à préparer d'autre que l'objet.
+ */
 final class AgentTest extends TestCase
 {
     public function testDescribesItselfInItsSystemPrompt(): void

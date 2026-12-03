@@ -9,6 +9,12 @@ use App\Domain\Agent\Agent;
 use App\Tests\Fake\InMemoryAgentRepository;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * TEST DE CAS D'USAGE : GetAgentByCode, sans base ni réseau.
+ *
+ * Le cas d'usage reçoit un faux en mémoire à la place du vrai repository :
+ * c'est possible parce qu'il ne dépend que du port (une interface).
+ */
 final class GetAgentByCodeTest extends TestCase
 {
     private InMemoryAgentRepository $agents;

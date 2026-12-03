@@ -16,8 +16,18 @@ use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
- * Runs against the real test database (app_test). Each test is wrapped in a
- * transaction rolled back at the end by dama/doctrine-test-bundle.
+ * CLASSE DE BASE des tests de repositories Doctrine.
+ *
+ * Ces tests utilisent la VRAIE base de test (app_test) : c'est le seul moyen
+ * de vérifier que le mapping et les requêtes fonctionnent vraiment.
+ * dama/doctrine-test-bundle ouvre une transaction avant chaque test et
+ * l'annule à la fin : la base redevient vide, et les tests ne se gênent pas.
+ *
+ * Elle fournit aussi des petites fabriques (aModel, aConversation, anAgent,
+ * aPrompt) : chaque test crée lui-même ses données, sans les fixtures, pour
+ * qu'on voie dans le test tout ce dont il dépend.
+ *
+ * `abstract` : elle ne contient aucun test, elle sert seulement de parent.
  */
 abstract class DoctrineTestCase extends KernelTestCase
 {
@@ -38,8 +48,9 @@ abstract class DoctrineTestCase extends KernelTestCase
     }
 
     /**
-     * Writes the entities, then empties the identity map so that the
-     * repository under test really reads from the database.
+     * Enregistre les entités, puis vide la mémoire de Doctrine (clear()).
+     * Sans clear(), Doctrine rendrait les objets déjà en mémoire au lieu de
+     * relire la base : le test ne prouverait pas que la lecture fonctionne.
      */
     protected function store(object ...$entities): void
     {
@@ -78,6 +89,10 @@ abstract class DoctrineTestCase extends KernelTestCase
     }
 
     /**
+     * Crée un Context, une Instruction, un Job ou une Personnality : ces quatre
+     * entités ont les mêmes champs. @template dit à PHPStan que l'objet
+     * renvoyé est de la classe demandée.
+     *
      * @template T of Context|Instruction|Job|Personnality
      *
      * @param class-string<T> $class
