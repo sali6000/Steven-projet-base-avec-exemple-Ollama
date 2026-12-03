@@ -8,8 +8,9 @@ plus que les fonctionnalités.
 ## Mission
 Un développeur doit pouvoir cloner ce dépôt, le comprendre et partir dans
 sa propre direction sur des fondations solides et conventionnelles.
-Voir docs/01-vision.md (intention) et docs/02-etat-actuel.md (où on en est,
-ce qui manque).
+Voir docs/01-vision.md (intention), docs/02-etat-actuel.md (où on en est,
+ce qui manque) et docs/03-guide-du-code.md (le trajet d'une requête, à lire
+avant le code).
 
 ## Rôle de l'IA : gardien de la qualité
 - Avant toute modification, vérifier qu'elle respecte l'architecture, les
@@ -82,5 +83,12 @@ Règles :
   PHP-CS-Fixer, configuration dans `.php-cs-fixer.dist.php`).
 - `declare(strict_types=1)` dans tous les fichiers PHP (imposé par
   PHP-CS-Fixer) : aucune conversion implicite de types scalaires.
+- Commentaires en français, écrits pour un développeur qui débute :
+  - chaque classe a un en-tête : son rôle, sa couche, qui l'utilise ;
+  - dans le code, un commentaire explique le *pourquoi* d'un choix non
+    évident, jamais le *quoi* (le code le dit déjà, et une paraphrase finit
+    par mentir quand le code change) ;
+  - la vue d'ensemble (le trajet d'une requête, le vocabulaire) est dans
+    docs/03-guide-du-code.md, à tenir à jour quand ce trajet change.
 - Frontend (Twig, assets, CSS) : pas encore en place. Définir ses conventions
   avant d'écrire du code.

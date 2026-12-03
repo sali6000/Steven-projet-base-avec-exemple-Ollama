@@ -34,6 +34,11 @@
   aucune vulnérabilité connue au 3 décembre 2026).
 
 ## À faire (ordre proposé, à valider)
+0. En cours : commenter le code en français pour un développeur qui débute
+   (en-tête par classe, commentaires « pourquoi »). Fait : règle dans
+   CLAUDE.md et guide docs/03-guide-du-code.md. Restent : Domain et
+   Application, Infrastructure (et suppression des exemples MakerBundle
+   commentés dans les repositories), présentation et configuration, tests.
 1. ChatMessage::$author est une chaîne ('me', 'agent') : évaluer un enum.
 2. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
    est copié d'une page de contact d'un autre site (textes, classes CSS,
