@@ -1,28 +1,28 @@
 {# templates/contact/index.html.twig #}
 {% extends 'base.html.twig' %}
-  
+
 {% block title %}Contact - {{ parent() }}{% endblock %}
 
 {% block meta_description %}Contactez Renove Construct pour un devis gratuit. Intervention dans toute la Belgique sous 48h.{% endblock %}
- 
+
 {% block body %}
 <div class="l-stack l-stack--gap-xl l-stack--p-xl">
-    {{ form_start(form, {attr: {class: 'c-form'}}) }}
-        <div class="c-form__header">
-            <h2>Contactez-nous</h2>
-            <p>Remplissez le formulaire ci-dessous pour nous envoyer un message. Nous vous répondrons dans les plus brefs délais.</p>
-        </div>
-        <div class="c-form__divider"></div>
-  
-        {% for message in app.flashes('success') %}
-            <div class="alert alert--success">{{ message }}</div>
-        {% endfor %}
-        
-        {% for message in app.flashes('error') %}
-            <div class="alert alert--danger">{{ message }}</div>
-        {% endfor %}
+    {{ form_start(form, {attr: {class: 'c-form'}}) }}
+        <div class="c-form__header">
+            <h2>Contactez-nous</h2>
+            <p>Remplissez le formulaire ci-dessous pour nous envoyer un message. Nous vous répondrons dans les plus brefs délais.</p>
+        </div>
+        <div class="c-form__divider"></div>
 
-        {{ form_widget(form) }}
+        {% for message in app.flashes('success') %}
+            <div class="alert alert--success">{{ message }}</div>
+        {% endfor %}
+
+        {% for message in app.flashes('error') %}
+            <div class="alert alert--danger">{{ message }}</div>
+        {% endfor %}
+
+        {{ form_widget(form) }}
 
 {% if results %}
     {% for result in results %}
@@ -52,8 +52,8 @@
     {% endfor %}
 {% endif %}
 
-        <p class="c-form__required-notice">Les champs marqués d'un astérisque (*) doivent obligatoirement être remplis.</p>
+        <p class="c-form__required-notice">Les champs marqués d'un astérisque (*) doivent obligatoirement être remplis.</p>
 
-    {{ form_end(form) }}
+    {{ form_end(form) }}
 </div>
 {% endblock %}
