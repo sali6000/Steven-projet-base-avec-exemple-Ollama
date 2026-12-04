@@ -61,6 +61,17 @@
 - CI (`.github/workflows/ci.yaml`, job `tests`) : crée et migre la base de
   test, lance `composer qa`, puis vérifie que le schéma produit par les
   migrations correspond aux entités (`doctrine:schema:validate`).
+- CI, job `lint` (super-linter) vert. Désactivés, raison écrite dans
+  `ci.yaml` : ses contrôles PHP (doublon de `composer qa`, mauvais
+  environnement), codespell (correcteur anglais sur un projet en français)
+  et Prettier (contraire à `.editorconfig` et aux conventions Symfony).
+  JSCPD (code dupliqué) réglé dans `.github/linters/.jscpd.json` : code
+  généré exclu, seuil 0 %, blocs de 15 lignes ou plus. GITLEAKS : seule
+  exception, l'`APP_SECRET` de `.env.dev`
+  (`.github/linters/.gitleaks.toml`), public par conception (recette
+  Symfony) et réservé au développement. **La production doit définir son
+  propre `APP_SECRET`** (variable d'environnement ou coffre à secrets
+  Symfony), jamais celui-ci.
 
 ## À faire (ordre proposé, à valider)
 1. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
@@ -72,20 +83,6 @@
 2. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-3. CI, job `lint` (super-linter). Désactivés, raison écrite dans
-   `ci.yaml` : ses contrôles PHP (doublon de `composer qa`, mauvais
-   environnement), codespell (correcteur anglais sur un projet en français)
-   et Prettier (contraire à `.editorconfig` et aux conventions Symfony).
-   JSCPD (code dupliqué) reste actif, réglé dans
-   `.github/linters/.jscpd.json` : code généré exclu, seuil 0 %, blocs de
-   15 lignes ou plus (raison écrite dans `ci.yaml`). La duplication des
-   entités et des tests est résorbée.
-
-   GITLEAKS est vert : seule exception, l'`APP_SECRET` de `.env.dev`
-   (`.github/linters/.gitleaks.toml`). Ce secret est public par conception
-   (recette Symfony) et ne sert qu'en développement. **La production doit
-   définir son propre `APP_SECRET`** (variable d'environnement ou coffre à
-   secrets Symfony), jamais celui-ci.
 
 ## À vérifier
 - `Kernel.php` n'appartient à aucune couche Deptrac.
