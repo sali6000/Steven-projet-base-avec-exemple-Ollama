@@ -66,10 +66,12 @@
    `Model::removeChatConversation()` inutilisée et inutilisable (sa garde se
    déclenche toujours), alias inutile `PersonnalityRepository as
    RepositoryPersonnalityRepository` dans l'entité Personnality.
-4. CI : le job `lint` (super-linter) n'a jamais tourné sur ce dépôt ; ses
-   propres règles (PHP, Markdown, YAML…) peuvent échouer au premier push.
-   Vérifier son résultat, puis aligner sa configuration sur les outils du
-   projet ou le retirer.
+4. CI : le job `lint` (super-linter) a échoué au premier push, faute de
+   pouvoir installer les dépendances avec son propre PHP (8.5.11, sans
+   l'extension xml). Ses contrôles PHP sont désactivés (doublon de
+   `composer qa`, mauvais environnement) ; il garde YAML, Markdown,
+   Dockerfile, shell et workflows. Corriger ce qu'il signale encore, à
+   partir de son journal sur GitHub.
 
 ## À vérifier
 - `Kernel.php` n'appartient à aucune couche Deptrac.

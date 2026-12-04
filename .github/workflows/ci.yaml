@@ -84,3 +84,12 @@ jobs:
           VALIDATE_BIOME_FORMAT: false
           VALIDATE_BIOME_LINT: false
           VALIDATE_PYTHON_BLACK: false
+          # Le PHP est contrôlé par `composer qa` (job tests), dans l'image
+          # Docker du projet. Super-linter l'analyserait avec son propre PHP,
+          # d'une autre version et sans l'extension xml : il ne peut même pas
+          # installer les dépendances. Il garde les autres langages (YAML,
+          # Markdown, Dockerfile, shell, workflows GitHub).
+          VALIDATE_PHP_BUILTIN: false
+          VALIDATE_PHP_PHPCS: false
+          VALIDATE_PHP_PHPSTAN: false
+          VALIDATE_PHP_PSALM: false
