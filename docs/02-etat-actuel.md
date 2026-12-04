@@ -47,6 +47,9 @@
 - Auteur d'un message typé par l'enum `Domain\Chat\MessageAuthor` (User,
   Agent) ; l'entité Doctrine l'enregistre via `enumType`, sous les mêmes
   valeurs qu'avant ('me', 'agent') : pas de migration, test sur la colonne brute.
+- CI (`.github/workflows/ci.yaml`, job `tests`) : crée et migre la base de
+  test, lance `composer qa`, puis vérifie que le schéma produit par les
+  migrations correspond aux entités (`doctrine:schema:validate`).
 
 ## À faire (ordre proposé, à valider)
 1. Frontend : Twig, assets, CSS, à définir. `templates/chat/index.html.twig`
@@ -63,9 +66,10 @@
    `Model::removeChatConversation()` inutilisée et inutilisable (sa garde se
    déclenche toujours), alias inutile `PersonnalityRepository as
    RepositoryPersonnalityRepository` dans l'entité Personnality.
-4. CI : `.github/workflows/ci.yaml` ne lance pas `composer qa` (étapes
-   PHPUnit et Doctrine commentées) ; rien ne garantit côté dépôt un `qa`
-   vert avant fusion. La CI devra aussi créer et migrer la base de test.
+4. CI : le job `lint` (super-linter) n'a jamais tourné sur ce dépôt ; ses
+   propres règles (PHP, Markdown, YAML…) peuvent échouer au premier push.
+   Vérifier son résultat, puis aligner sa configuration sur les outils du
+   projet ou le retirer.
 
 ## À vérifier
 - `Kernel.php` n'appartient à aucune couche Deptrac.
