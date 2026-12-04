@@ -19,7 +19,7 @@ use Doctrine\ORM\Mapping as ORM;
  * (Agent::$Job, $Context…), en relation à sens unique.
  *
  * Couche : Infrastructure. Héritée par : Job, Context, Instruction,
- * Personnality. AgentRepository lit leur prompt pour construire
+ * Personality. AgentRepository lit leur prompt pour construire
  * Domain\Agent\Agent.
  */
 #[ORM\MappedSuperclass]

@@ -12,7 +12,7 @@ use App\Infrastructure\Persistence\Doctrine\Entity\Agent as DoctrineAgent;
 use App\Infrastructure\Persistence\Doctrine\Entity\Context;
 use App\Infrastructure\Persistence\Doctrine\Entity\Instruction;
 use App\Infrastructure\Persistence\Doctrine\Entity\Job as DoctrineJob;
-use App\Infrastructure\Persistence\Doctrine\Entity\Personnality;
+use App\Infrastructure\Persistence\Doctrine\Entity\Personality as DoctrinePersonality;
 use App\Infrastructure\Persistence\Doctrine\Exception\MissingIdentifierException;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -28,7 +28,7 @@ use Doctrine\Persistence\ManagerRegistry;
  * Couche : Infrastructure. Branché sur le port dans config/services.yaml.
  * Testé contre une vraie base par tests/.../Repository/AgentRepositoryTest.php.
  *
- * Les alias `DoctrineAgent` et `DoctrineJob` évitent la confusion avec les
+ * Les alias `DoctrineAgent`, `DoctrineJob` et `DoctrinePersonality` évitent la confusion avec les
  * classes du Domain du même nom : le nom simple désigne toujours le Domain.
  *
  * @extends ServiceEntityRepository<DoctrineAgent>
@@ -66,9 +66,9 @@ final class AgentRepository extends ServiceEntityRepository implements AgentRepo
                 ),
             )->toArray()),
             personalities: array_values($agent->getPersonnality()->map(
-                fn(Personnality $personnality): Personality => new Personality(
-                    name: $personnality->getName(),
-                    prompt: $personnality->getPrompt(),
+                fn(DoctrinePersonality $personality): Personality => new Personality(
+                    name: $personality->getName(),
+                    prompt: $personality->getPrompt(),
                 ),
             )->toArray()),
             rules: array_values($agent->getInstruction()->map(

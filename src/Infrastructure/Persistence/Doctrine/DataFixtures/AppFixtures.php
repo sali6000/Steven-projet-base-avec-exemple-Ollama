@@ -10,7 +10,7 @@ use App\Infrastructure\Persistence\Doctrine\Entity\Context;
 use App\Infrastructure\Persistence\Doctrine\Entity\Instruction;
 use App\Infrastructure\Persistence\Doctrine\Entity\Job;
 use App\Infrastructure\Persistence\Doctrine\Entity\Model;
-use App\Infrastructure\Persistence\Doctrine\Entity\Personnality;
+use App\Infrastructure\Persistence\Doctrine\Entity\Personality;
 use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -38,7 +38,7 @@ class AppFixtures extends Fixture
 
         // PERSONNALITIES
         $personnality = $this->createPrompt(
-            Personnality::class,
+            Personality::class,
             "prudent_analytique",
             <<<'PROMPT'
 Tu évalues les propositions avec prudence, méthode et esprit critique.
@@ -60,7 +60,7 @@ PROMPT,
         );
 
         $personnality2 = $this->createPrompt(
-            Personnality::class,
+            Personality::class,
             "innovateur_ambitieux",
             "Tu es curieux, créatif et tourné vers les possibilités. Tu privilégies les solutions qui ouvrent de nouvelles options et peuvent apporter un gain important à long terme. Ne rejette pas une idée uniquement parce qu'elle comporte des risques : propose des moyens de les tester ou de les réduire. Donne une recommandation claire, explique le bénéfice potentiel et précise les hypothèses dont elle dépend.",
         );
@@ -129,7 +129,7 @@ PROMPT,
     }
 
     /**
-     * @template T of Context|Instruction|Personnality|Job
+     * @template T of Context|Instruction|Personality|Job
      * @param class-string<T> $class
      * @return T
      */
@@ -152,7 +152,7 @@ PROMPT,
         string $code,
         Model $model,
         Instruction $instruction,
-        Personnality $personnality,
+        Personality $personnality,
         Context $context,
         Job $job,
         string $name = "aucun nom",

@@ -20,7 +20,7 @@ use Doctrine\ORM\Mapping as ORM;
  * Abstraite : elle ne décrit rien seule, on ne l'instancie jamais.
  *
  * Couche : Infrastructure. Héritée par : Agent, Model, et PromptFragment
- * (donc Job, Context, Instruction, Personnality).
+ * (donc Job, Context, Instruction, Personality).
  */
 #[ORM\MappedSuperclass]
 abstract class CatalogItem

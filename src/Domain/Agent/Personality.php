@@ -11,9 +11,8 @@ namespace App\Domain\Agent;
  * modèle, repris par Agent::systemPrompt()).
  *
  * Couche : Domain. Utilisé par : Agent.
- * L'orthographe est correcte ici (Personality) ; l'entité Doctrine s'écrit
- * encore « Personnality » en attendant son renommage (voir
- * docs/02-etat-actuel.md). AgentRepository fait le lien entre les deux.
+ * L'entité Doctrine du même nom (Infrastructure) est sa version en base ;
+ * AgentRepository traduit l'une en l'autre.
  */
 final readonly class Personality
 {

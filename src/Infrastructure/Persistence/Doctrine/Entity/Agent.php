@@ -20,8 +20,7 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * Les propriétés de relation commencent par une majuscule ($Model, $Job…),
  * contrairement à la convention camelCase : reste de génération, à corriger
- * avec le renommage de Personnality (docs/02-etat-actuel.md). Ces noms sont
- * aussi utilisés dans les `mappedBy` des autres entités.
+ * (docs/02-etat-actuel.md).
  *
  * Colonnes communes (id, code, nom, description, actif) et leurs
  * accesseurs : hérités de CatalogItem.
@@ -44,9 +43,9 @@ class Agent extends CatalogItem
     // Collection est la liste de Doctrine ; elle se charge depuis la base
     // seulement quand on la lit (chargement « paresseux »).
     /**
-     * @var Collection<int, Personnality>
+     * @var Collection<int, Personality>
      */
-    #[ORM\ManyToMany(targetEntity: Personnality::class)]
+    #[ORM\ManyToMany(targetEntity: Personality::class)]
     private Collection $Personnality;
 
     /**
@@ -95,7 +94,7 @@ class Agent extends CatalogItem
     }
 
     /**
-     * @return Collection<int, Personnality>
+     * @return Collection<int, Personality>
      */
     public function getPersonnality(): Collection
     {
@@ -106,7 +105,7 @@ class Agent extends CatalogItem
     // jour LES DEUX côtés d'une relation : ajouter un métier à l'agent ajoute
     // aussi l'agent dans la liste du métier. Sans cela, les objets en mémoire
     // se contrediraient jusqu'au prochain rechargement depuis la base.
-    public function addPersonnality(Personnality $personnality): static
+    public function addPersonnality(Personality $personnality): static
     {
         if (!$this->Personnality->contains($personnality)) {
             $this->Personnality->add($personnality);
@@ -115,7 +114,7 @@ class Agent extends CatalogItem
         return $this;
     }
 
-    public function removePersonnality(Personnality $personnality): static
+    public function removePersonnality(Personality $personnality): static
     {
         $this->Personnality->removeElement($personnality);
 

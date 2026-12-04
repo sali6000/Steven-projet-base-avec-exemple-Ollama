@@ -23,9 +23,14 @@
   Doctrine (`#[ORM\MappedSuperclass]`, sans table à elles) : `CatalogItem`
   (ID, code, nom, description, actif ; héritée par Agent et Model) et
   `PromptFragment` (ajoute `prompt` ; héritée par Job, Context, Instruction,
-  Personnality). Le côté inverse des relations agent ↔ éléments de prompt
+  Personality). Le côté inverse des relations agent ↔ éléments de prompt
   (`Job::$agents`…), appelé nulle part, est retiré : relations à sens
   unique depuis Agent. Schéma de la base inchangé, pas de migration.
+- Faute d'orthographe « Personnality » corrigée : entité `Personality`,
+  `PersonalityRepository`, tables `personality` et `agent_personality`.
+  Migration écrite à la main (`Version20261204100000`) : elle renomme sans
+  rien effacer, là où `doctrine:migrations:diff` aurait supprimé puis
+  recréé les tables, avec leurs données.
 - Restes de l'ancienne structure nettoyés : EntityManager redondant retiré
   de ChatMessageRepository, `final` sur ChatType et tous les repositories,
   `Model::removeChatConversation()` (inutilisable) et son exception
@@ -80,9 +85,9 @@
    conventions posées. `/` répond 404 : une page d'accueil (liste des
    conversations) reste à créer. Créer une conversation appliquera la
    décision d'identité UUID v7 (voir docs/01-vision.md).
-2. Renommer Personnality en Personality, et passer en camelCase les
-   propriétés de l'entité Agent ($Model, $Personnality…) ; migration
-   nécessaire.
+2. Passer en camelCase les propriétés de l'entité Agent ($Model,
+   $Personnality…) et leurs accesseurs ; sans migration (les noms en base
+   viennent des entités, pas des propriétés).
 
 ## À vérifier
 - `Kernel.php` n'appartient à aucune couche Deptrac.
@@ -94,6 +99,6 @@
 - Quand le modèle échoue, la question reste enregistrée sans réponse
   (SendMessageToAgents la sauvegarde avant d'interroger les agents) :
   comportement à confirmer ou à changer.
-- `isActive` (Agent, Job, Personnality, Instruction, Context) n'est lu nulle
+- `isActive` (Agent, Job, Personality, Instruction, Context) n'est lu nulle
   part : un agent désactivé répond quand même, et ses éléments inactifs
   entrent dans son prompt. Bug ou colonne inutile, à trancher.

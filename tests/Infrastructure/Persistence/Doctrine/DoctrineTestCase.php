@@ -10,7 +10,7 @@ use App\Infrastructure\Persistence\Doctrine\Entity\Context;
 use App\Infrastructure\Persistence\Doctrine\Entity\Instruction;
 use App\Infrastructure\Persistence\Doctrine\Entity\Job;
 use App\Infrastructure\Persistence\Doctrine\Entity\Model;
-use App\Infrastructure\Persistence\Doctrine\Entity\Personnality;
+use App\Infrastructure\Persistence\Doctrine\Entity\Personality;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -89,11 +89,11 @@ abstract class DoctrineTestCase extends KernelTestCase
     }
 
     /**
-     * Crée un Context, une Instruction, un Job ou une Personnality : ces quatre
+     * Crée un Context, une Instruction, un Job ou une Personality : ces quatre
      * entités ont les mêmes champs. @template dit à PHPStan que l'objet
      * renvoyé est de la classe demandée.
      *
-     * @template T of Context|Instruction|Job|Personnality
+     * @template T of Context|Instruction|Job|Personality
      *
      * @param class-string<T> $class
      *

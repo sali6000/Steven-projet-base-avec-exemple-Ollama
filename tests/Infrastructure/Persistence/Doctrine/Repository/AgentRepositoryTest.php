@@ -10,7 +10,7 @@ use App\Domain\Agent\Personality;
 use App\Infrastructure\Persistence\Doctrine\Entity\Context;
 use App\Infrastructure\Persistence\Doctrine\Entity\Instruction;
 use App\Infrastructure\Persistence\Doctrine\Entity\Job as DoctrineJob;
-use App\Infrastructure\Persistence\Doctrine\Entity\Personnality;
+use App\Infrastructure\Persistence\Doctrine\Entity\Personality as DoctrinePersonality;
 use App\Infrastructure\Persistence\Doctrine\Repository\AgentRepository;
 use App\Tests\Infrastructure\Persistence\Doctrine\DoctrineTestCase;
 
@@ -27,7 +27,7 @@ final class AgentRepositoryTest extends DoctrineTestCase
     {
         $model = $this->aModel();
         $job = $this->aPrompt(DoctrineJob::class, 'Développeur', 'Tu écris du code.');
-        $personality = $this->aPrompt(Personnality::class, 'Prudent', 'Tu restes prudent.');
+        $personality = $this->aPrompt(DoctrinePersonality::class, 'Prudent', 'Tu restes prudent.');
         $instruction = $this->aPrompt(Instruction::class, 'Bref', 'Sois bref.');
         $context = $this->aPrompt(Context::class, 'Symfony', 'Le projet utilise Symfony.');
         $agent = $this->anAgent('dev', $model)

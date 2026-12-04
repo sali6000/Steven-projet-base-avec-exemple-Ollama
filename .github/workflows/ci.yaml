@@ -96,7 +96,7 @@ jobs:
           # codespell ne connaît que l'anglais : sur un projet commenté en
           # français, il prend chaque mot français pour une faute (« projet »
           # → « project »). Plus de 250 fausses alertes, aucune vraie hormis
-          # « Personnality », déjà à renommer (docs/02-etat-actuel.md).
+          # « Personnality », corrigée depuis.
           VALIDATE_SPELL_CODESPELL: false
           # Prettier impose sa propre mise en forme, non réglable sur ces
           # points : indentation de deptrac.yaml contraire à .editorconfig,
