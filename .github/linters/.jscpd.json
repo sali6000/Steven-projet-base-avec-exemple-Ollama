@@ -1,0 +1,9 @@
+{
+    "threshold": 0,
+    "reporters": ["consoleFull"],
+    "ignore": [
+        "**/config/reference.php",
+        "**/src/Infrastructure/Persistence/Doctrine/Migrations/**"
+    ],
+    "absolute": true
+}
