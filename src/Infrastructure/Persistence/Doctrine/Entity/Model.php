@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence\Doctrine\Entity;
 
-use App\Infrastructure\Persistence\Doctrine\Exception\ConversationStillLinkedException;
 use App\Infrastructure\Persistence\Doctrine\Repository\ModelRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -102,22 +101,6 @@ class Model extends CatalogItem
             $this->chatConversations->add($chatConversation);
             $chatConversation->setModel($this);
         }
-
-        return $this;
-    }
-
-    // Une conversation ne peut pas exister sans modèle (colonne NOT NULL) :
-    // on ne peut donc pas la « détacher » de son modèle. Telle qu'écrite, cette
-    // garde se déclenche pour toute conversation de la liste, ce qui rend la
-    // méthode inutilisable ; elle n'est appelée nulle part. Sa suppression est
-    // proposée dans docs/02-etat-actuel.md (nettoyage).
-    public function removeChatConversation(ChatConversation $chatConversation): static
-    {
-        if ($chatConversation->getModel() === $this) {
-            throw ConversationStillLinkedException::toItsModel();
-        }
-
-        $this->chatConversations->removeElement($chatConversation);
 
         return $this;
     }
