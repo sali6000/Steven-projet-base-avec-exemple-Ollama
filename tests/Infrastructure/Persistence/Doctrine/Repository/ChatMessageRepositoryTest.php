@@ -87,7 +87,7 @@ final class ChatMessageRepositoryTest extends DoctrineTestCase
 
     private function repository(): ChatMessageRepository
     {
-        return new ChatMessageRepository($this->registry, $this->entityManager);
+        return new ChatMessageRepository($this->registry);
     }
 
     private function theOnlyStoredMessage(): DoctrineChatMessage

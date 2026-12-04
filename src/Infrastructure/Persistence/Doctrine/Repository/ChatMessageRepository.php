@@ -10,7 +10,6 @@ use App\Infrastructure\Persistence\Doctrine\Entity\Agent;
 use App\Infrastructure\Persistence\Doctrine\Entity\ChatConversation as ChatConversation;
 use App\Infrastructure\Persistence\Doctrine\Entity\ChatMessage as ChatMessage;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -26,10 +25,10 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 final class ChatMessageRepository extends ServiceEntityRepository implements ChatMessageRepositoryInterface
 {
-    public function __construct(
-        ManagerRegistry $registry,
-        private EntityManagerInterface $entityManager,
-    ) {
+    // Pas d'EntityManager injecté à part : la classe parente le fournit
+    // (getEntityManager()), déjà relié à l'entité ChatMessage.
+    public function __construct(ManagerRegistry $registry)
+    {
         parent::__construct($registry, ChatMessage::class);
     }
 
@@ -43,16 +42,16 @@ final class ChatMessageRepository extends ServiceEntityRepository implements Cha
             // sans requête en base : le message du Domain ne connaît que les
             // ids (référence par identité), et Doctrine n'a besoin que de l'id
             // pour remplir la clé étrangère.
-            ->setConversation($this->entityManager->getReference(
+            ->setConversation($this->getEntityManager()->getReference(
                 ChatConversation::class,
                 $messageDomain->conversationId,
             ))
             ->setAgent($messageDomain->agentId === null
                 ? null
-                : $this->entityManager->getReference(Agent::class, $messageDomain->agentId));
+                : $this->getEntityManager()->getReference(Agent::class, $messageDomain->agentId));
 
         // persist() prépare l'insertion, flush() l'exécute vraiment en base.
-        $this->entityManager->persist($message);
-        $this->entityManager->flush();
+        $this->getEntityManager()->persist($message);
+        $this->getEntityManager()->flush();
     }
 }
