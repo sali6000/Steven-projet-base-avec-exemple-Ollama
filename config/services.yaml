@@ -39,7 +39,7 @@ services:
         resource: '../src/'
         exclude:
             - '../src/Domain/'
-            - '../src/Form/Model/'
+            - '../src/Presentation/Form/Model/'
 
 # En test (APP_ENV=test), les ports sont branchés sur les faux en mémoire de
 # tests/Fake : l'application tourne sans base ni Ollama. Utilisé par les tests

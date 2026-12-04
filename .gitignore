@@ -26,3 +26,6 @@ phpstan.neon
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
+
+# Carnet d'idées personnel : privé, ne doit pas partir dans le dépôt cloné.
+/IDEES.md

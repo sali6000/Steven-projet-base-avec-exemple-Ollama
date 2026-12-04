@@ -22,7 +22,7 @@ deptrac:
         - { type: directory, value: src/Infrastructure/.* }
     - name: Presentation
       collectors:
-        - { type: directory, value: src/(Controller|Form)/.* }
+        - { type: directory, value: src/Presentation/.* }
     - name: Doctrine
       collectors:
         - { type: classNameRegex, value: '#^Doctrine\\#' }

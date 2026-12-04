@@ -51,7 +51,7 @@
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
 3. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
-   (src/Controller, src/Migrations), nom et description du squelette dans
+   (src/Presentation/Controller, src/Migrations), nom et description du squelette dans
    `composer.json`, `EntityManagerInterface` redondant dans
    ChatMessageRepository, classes non `final` (ChatType, repositories),
    `Model::removeChatConversation()` inutilisée et inutilisable (sa garde se

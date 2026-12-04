@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Controller;
+namespace App\Tests\Presentation\Controller;
 
 use App\Application\Chat\Exception\InvalidChatModelResponseException;
 use App\Domain\Agent\Agent;

@@ -32,7 +32,7 @@ franchit une frontière interdite.
 
 Vous ouvrez `https://localhost/conversations/6`.
 
-- **`src/Controller/ChatController.php`** reçoit la requête. L'attribut
+- **`src/Presentation/Controller/ChatController.php`** reçoit la requête. L'attribut
   `#[Route('/conversations/{id}')]` indique à Symfony que cette méthode répond
   à cette adresse, et que `{id}` (ici 6) arrive dans le paramètre `int $id`.
 - Le contrôleur demande la conversation au cas d'usage
@@ -41,9 +41,9 @@ Vous ouvrez `https://localhost/conversations/6`.
 
 ### 2. Le formulaire
 
-- **`src/Form/ChatType.php`** décrit le formulaire : un champ `question` et un
+- **`src/Presentation/Form/ChatType.php`** décrit le formulaire : un champ `question` et un
   bouton « Envoyer ».
-- **`src/Form/Model/ChatMessageFormModel.php`** est l'objet que le formulaire
+- **`src/Presentation/Form/Model/ChatMessageFormModel.php`** est l'objet que le formulaire
   remplit. Sa contrainte `#[Assert\NotBlank]` refuse une question vide.
 - **`templates/chat/index.html.twig`** affiche la page (formulaire, puis
   réponses s'il y en a).
@@ -148,7 +148,7 @@ Tout se lance avec `docker compose exec php composer qa`.
 | L'ordre et les règles du cas d'usage | `tests/Application/Chat/UseCase/SendMessageToAgentsTest.php` | faux en mémoire (`tests/Fake/`) |
 | Les appels HTTP à Ollama et leurs erreurs | `tests/Infrastructure/API/OllamaChatClientTest.php` | `MockHttpClient` (faux serveur HTTP) |
 | La traduction base ↔ Domain | `tests/Infrastructure/Persistence/Doctrine/Repository/` | vraie base `app_test`, chaque test annulé à la fin |
-| La page entière : 200, 404, 422, 503 | `tests/Controller/ChatControllerTest.php` | navigateur simulé, ports branchés sur les faux |
+| La page entière : 200, 404, 422, 503 | `tests/Presentation/Controller/ChatControllerTest.php` | navigateur simulé, ports branchés sur les faux |
 
 En plus des tests, `composer qa` lance :
 

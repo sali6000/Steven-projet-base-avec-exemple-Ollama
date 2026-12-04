@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Form\Model;
+namespace App\Presentation\Form\Model;
 
 use Symfony\Component\Validator\Constraints as Assert;
 

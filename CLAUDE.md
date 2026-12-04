@@ -41,7 +41,7 @@ avant le code).
   autorisation déclarée dans deptrac.yaml (couche `Psr`).
 - `Infrastructure/` : adapters (`Persistence/Doctrine/{Entity,Repository,DataFixtures}`,
   `API/OllamaChatClient`). Seule couche autorisée à utiliser Doctrine.
-- `Controller/`, `Form/` : présentation. Appelle l'Application, jamais l'Infrastructure.
+- `Presentation/` : présentation (`Controller/`, `Form/`). Appelle l'Application, jamais l'Infrastructure.
 
 Règles :
 - Les entités Doctrine ne sortent jamais de `Infrastructure/` : le repository

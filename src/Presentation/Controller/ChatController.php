@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Presentation\Controller;
 
 use App\Application\Chat\Exception\ChatModelException;
 use App\Application\Chat\Exception\ConversationNotFoundException;
 use App\Application\Chat\UseCase\GetConversationById;
 use App\Application\Chat\UseCase\SendMessageToAgents;
-use App\Form\ChatType;
-use App\Form\Model\ChatMessageFormModel;
+use App\Presentation\Form\ChatType;
+use App\Presentation\Form\Model\ChatMessageFormModel;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\FormError;
@@ -27,7 +27,7 @@ use Symfony\Component\Routing\Requirement\Requirement;
  * comment on construit un prompt ni comment on enregistre un message.
  *
  * Couche : Présentation. Appelle l'Application, jamais l'Infrastructure
- * (Deptrac l'interdit). Testé par tests/Controller/ChatControllerTest.php.
+ * (Deptrac l'interdit). Testé par tests/Presentation/Controller/ChatControllerTest.php.
  * Le trajet complet d'une question est décrit dans docs/03-guide-du-code.md.
  */
 final class ChatController extends AbstractController
