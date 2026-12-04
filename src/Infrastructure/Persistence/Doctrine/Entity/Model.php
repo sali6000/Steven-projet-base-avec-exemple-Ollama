@@ -16,36 +16,15 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * Couche : Infrastructure. Lue par : ChatConversationRepository, qui en
  * extrait la version pour créer le value object Domain\Chat\ModelVersion.
+ *
+ * Colonnes communes (id, code, nom, description, actif) et leurs accesseurs : hérités de
+ * CatalogItem.
  */
 #[ORM\Entity(repositoryClass: ModelRepository::class)]
-class Model
+class Model extends CatalogItem
 {
-    // Identifiant attribué par la base au premier enregistrement (flush) :
-    // il vaut null avant, d'où `?int` et `= null`. C'est la seule propriété
-    // nullable « par nature » ; PHPStan (phpstan-doctrine) le sait.
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
-
-    // Colonnes obligatoires (NOT NULL en base) : typées sans `?` et sans valeur
-    // par défaut, pour que le type PHP dise la même chose que la base. La
-    // propriété reste « non initialisée » tant que son setter n'est pas appelé ;
-    // Doctrine sait la remplir directement en lisant la base.
-    #[ORM\Column(length: 50)]
-    private string $code;
-
-    #[ORM\Column(length: 100)]
-    private string $name;
-
-    #[ORM\Column(length: 500)]
-    private string $description;
-
     #[ORM\Column(length: 50)]
     private string $version;
-
-    #[ORM\Column]
-    private bool $isActive;
 
     /**
      * @var Collection<int, Agent>
@@ -65,47 +44,6 @@ class Model
         $this->chatConversations = new ArrayCollection();
     }
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
-
-    public function getCode(): string
-    {
-        return $this->code;
-    }
-
-    public function setCode(string $code): static
-    {
-        $this->code = $code;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): static
-    {
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getDescription(): string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(string $description): static
-    {
-        $this->description = $description;
-
-        return $this;
-    }
-
     public function getVersion(): string
     {
         return $this->version;
@@ -114,18 +52,6 @@ class Model
     public function setVersion(string $version): static
     {
         $this->version = $version;
-
-        return $this;
-    }
-
-    public function isActive(): bool
-    {
-        return $this->isActive;
-    }
-
-    public function setIsActive(bool $isActive): static
-    {
-        $this->isActive = $isActive;
 
         return $this;
     }

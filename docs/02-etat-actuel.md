@@ -19,6 +19,11 @@
   PHP-CS-Fixer (seule règle « risky » activée).
 - Entités Doctrine alignées sur leur mapping : les colonnes NOT NULL sont des
   propriétés non nullables (seul `$id`, généré par la base, reste nullable).
+- Colonnes communes des entités factorisées dans deux classes parentes
+  Doctrine (`#[ORM\MappedSuperclass]`, sans table à elles) : `CatalogItem`
+  (id, code, nom, description, actif ; héritée par Agent et Model) et
+  `PromptFragment` (ajoute `prompt` ; héritée par Job, Context, Instruction,
+  Personnality). Schéma de la base inchangé, pas de migration.
 - Exceptions dédiées, rangées dans le dossier `Exception/` de la couche qui
   définit la règle ; les erreurs HTTP d'Ollama sont traduites en exceptions du
   port (`ChatModelException`). Seule une migration déjà exécutée garde un
