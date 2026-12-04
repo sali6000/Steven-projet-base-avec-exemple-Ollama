@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\Infrastructure\Persistence\Doctrine\Entity;
 
 use App\Infrastructure\Persistence\Doctrine\Repository\InstructionRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -23,54 +21,8 @@ use Doctrine\ORM\Mapping as ORM;
  * `isActive` n'est lu nulle part pour l'instant (voir « À vérifier »,
  * docs/02-etat-actuel.md).
  *
- * Colonnes communes (id, code, nom, description, actif, prompt) et leurs accesseurs : hérités de
- * PromptFragment.
+ * Colonnes communes (id, code, nom, description, actif, prompt) et leurs
+ * accesseurs : hérités de PromptFragment.
  */
 #[ORM\Entity(repositoryClass: InstructionRepository::class)]
-class Instruction extends PromptFragment
-{
-    // Relation plusieurs-à-plusieurs avec Agent : un agent a plusieurs
-    // éléments de ce type, et un même élément peut servir à plusieurs agents.
-    // `mappedBy` indique que ce côté-ci est le côté « miroir » : c'est
-    // Agent::$Instruction qui est enregistré en base (table de liaison).
-    /**
-     * @var Collection<int, Agent>
-     */
-    #[ORM\ManyToMany(targetEntity: Agent::class, mappedBy: 'Instruction')]
-    private Collection $agents;
-
-    public function __construct()
-    {
-        $this->agents = new ArrayCollection();
-    }
-
-    /**
-     * @return Collection<int, Agent>
-     */
-    public function getAgents(): Collection
-    {
-        return $this->agents;
-    }
-
-    // add…/remove… (générées par MakerBundle) mettent à jour les deux côtés de
-    // la relation ; c'est le côté Agent qui est enregistré en base (voir
-    // le commentaire de la propriété $agents).
-    public function addAgent(Agent $agent): static
-    {
-        if (!$this->agents->contains($agent)) {
-            $this->agents->add($agent);
-            $agent->addInstruction($this);
-        }
-
-        return $this;
-    }
-
-    public function removeAgent(Agent $agent): static
-    {
-        if ($this->agents->removeElement($agent)) {
-            $agent->removeInstruction($this);
-        }
-
-        return $this;
-    }
-}
+class Instruction extends PromptFragment {}

@@ -23,7 +23,9 @@
   Doctrine (`#[ORM\MappedSuperclass]`, sans table à elles) : `CatalogItem`
   (id, code, nom, description, actif ; héritée par Agent et Model) et
   `PromptFragment` (ajoute `prompt` ; héritée par Job, Context, Instruction,
-  Personnality). Schéma de la base inchangé, pas de migration.
+  Personnality). Le côté inverse des relations agent ↔ éléments de prompt
+  (`Job::$agents`…), appelé nulle part, est retiré : relations à sens
+  unique depuis Agent. Schéma de la base inchangé, pas de migration.
 - Exceptions dédiées, rangées dans le dossier `Exception/` de la couche qui
   définit la règle ; les erreurs HTTP d'Ollama sont traduites en exceptions du
   port (`ChatModelException`). Seule une migration déjà exécutée garde un

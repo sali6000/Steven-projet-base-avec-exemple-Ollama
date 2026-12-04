@@ -23,8 +23,8 @@ use Doctrine\ORM\Mapping as ORM;
  * avec le renommage de Personnality (docs/02-etat-actuel.md). Ces noms sont
  * aussi utilisés dans les `mappedBy` des autres entités.
  *
- * Colonnes communes (id, code, nom, description, actif) et leurs accesseurs : hérités de
- * CatalogItem.
+ * Colonnes communes (id, code, nom, description, actif) et leurs
+ * accesseurs : hérités de CatalogItem.
  */
 #[ORM\Entity(repositoryClass: AgentRepository::class)]
 class Agent extends CatalogItem
@@ -36,32 +36,35 @@ class Agent extends CatalogItem
 
     // Relations plusieurs-à-plusieurs : un agent a plusieurs personnalités,
     // contextes, métiers et instructions, et chacun peut servir à plusieurs
-    // agents. `inversedBy` fait de ce côté le côté « propriétaire » : c'est
-    // lui que Doctrine enregistre dans les tables de liaison (agent_job…).
+    // agents. Doctrine les enregistre dans des tables de liaison (agent_job…).
+    // Relations à sens unique : on lit « les métiers d'un agent », jamais
+    // « les agents d'un métier ». Le côté inverse (Job::$agents…), généré
+    // par MakerBundle mais appelé nulle part, a été retiré ; il se rajoute
+    // avec `inversedBy` ici et `mappedBy` là-bas le jour où on en a besoin.
     // Collection est la liste de Doctrine ; elle se charge depuis la base
     // seulement quand on la lit (chargement « paresseux »).
     /**
      * @var Collection<int, Personnality>
      */
-    #[ORM\ManyToMany(targetEntity: Personnality::class, inversedBy: 'agents')]
+    #[ORM\ManyToMany(targetEntity: Personnality::class)]
     private Collection $Personnality;
 
     /**
      * @var Collection<int, Context>
      */
-    #[ORM\ManyToMany(targetEntity: Context::class, inversedBy: 'agents')]
+    #[ORM\ManyToMany(targetEntity: Context::class)]
     private Collection $Context;
 
     /**
      * @var Collection<int, Job>
      */
-    #[ORM\ManyToMany(targetEntity: Job::class, inversedBy: 'agents')]
+    #[ORM\ManyToMany(targetEntity: Job::class)]
     private Collection $Job;
 
     /**
      * @var Collection<int, Instruction>
      */
-    #[ORM\ManyToMany(targetEntity: Instruction::class, inversedBy: 'agents')]
+    #[ORM\ManyToMany(targetEntity: Instruction::class)]
     private Collection $Instruction;
 
     /**

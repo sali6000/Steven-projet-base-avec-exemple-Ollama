@@ -15,9 +15,8 @@ use Doctrine\ORM\Mapping as ORM;
  * elle n'a pas de table à elle : chaque entité qui en hérite reçoit ces
  * colonnes dans sa propre table.
  *
- * La relation vers Agent reste dans chaque entité : elle diffère de l'une à
- * l'autre (`mappedBy: 'Job'`, `'Context'`…) et appelle une méthode différente
- * d'Agent (addJob, addContext…).
+ * Aucune relation ici : c'est Agent qui référence ses éléments de prompt
+ * (Agent::$Job, $Context…), en relation à sens unique.
  *
  * Couche : Infrastructure. Héritée par : Job, Context, Instruction,
  * Personnality. AgentRepository lit leur prompt pour construire

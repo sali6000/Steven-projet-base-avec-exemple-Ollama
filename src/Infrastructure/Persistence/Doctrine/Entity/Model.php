@@ -17,8 +17,8 @@ use Doctrine\ORM\Mapping as ORM;
  * Couche : Infrastructure. Lue par : ChatConversationRepository, qui en
  * extrait la version pour créer le value object Domain\Chat\ModelVersion.
  *
- * Colonnes communes (id, code, nom, description, actif) et leurs accesseurs : hérités de
- * CatalogItem.
+ * Colonnes communes (id, code, nom, description, actif) et leurs
+ * accesseurs : hérités de CatalogItem.
  */
 #[ORM\Entity(repositoryClass: ModelRepository::class)]
 class Model extends CatalogItem
