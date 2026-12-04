@@ -66,12 +66,16 @@
    `Model::removeChatConversation()` inutilisée et inutilisable (sa garde se
    déclenche toujours), alias inutile `PersonnalityRepository as
    RepositoryPersonnalityRepository` dans l'entité Personnality.
-4. CI : le job `lint` (super-linter) a échoué au premier push, faute de
-   pouvoir installer les dépendances avec son propre PHP (8.5.11, sans
-   l'extension XML). Ses contrôles PHP sont désactivés (doublon de
-   `composer qa`, mauvais environnement) ; il garde YAML, Markdown,
-   Dockerfile, shell et workflows. Corriger ce qu'il signale encore, à
-   partir de son journal sur GitHub.
+4. CI, job `lint` (super-linter). Désactivés, raison écrite dans
+   `ci.yaml` : ses contrôles PHP (doublon de `composer qa`, mauvais
+   environnement), codespell (correcteur anglais sur un projet en français)
+   et Prettier (contraire à `.editorconfig` et aux conventions Symfony).
+   Encore rouges :
+   - JSCPD (code dupliqué) : le code généré est exclu
+     (`.github/linters/.jscpd.json`) ; le reste disparaîtra avec le
+     nettoyage du point 3, sans relever le seuil ;
+   - ENV et GITLEAKS : fichiers `.env*` (ordre des clés, guillemets, et un
+     `APP_SECRET` publié dans `.env.dev`), à traiter par le développeur.
 
 ## À vérifier
 - `Kernel.php` n'appartient à aucune couche Deptrac.
