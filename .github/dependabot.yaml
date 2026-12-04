@@ -1,3 +1,7 @@
+# DEPENDABOT : robot de GitHub qui vérifie chaque semaine si les dépendances
+# (images Docker, paquets Composer, actions GitHub) ont une nouvelle version,
+# et ouvre une pull request pour chacune. Il propose, il ne fusionne jamais :
+# chaque proposition se relit, et la CI doit être verte.
 version: 2
 updates:
   - package-ecosystem: docker
@@ -17,6 +21,20 @@ updates:
       prefix: "chore"
     cooldown:
       default-days: 7
+    # Symfony se met à jour d'un bloc : tous ses composants dans une seule
+    # pull request, pour ne jamais mélanger deux versions.
+    groups:
+      symfony:
+        patterns:
+          - "symfony/*"
+    # Le projet est en Symfony 8.1 (composer.json, extra.symfony.require) :
+    # seuls les correctifs 8.1.x sont proposés. Passer à une version
+    # supérieure est un changement décidé, fait à part et documenté.
+    ignore:
+      - dependency-name: "symfony/*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
 
   - package-ecosystem: github-actions
     directory: /
