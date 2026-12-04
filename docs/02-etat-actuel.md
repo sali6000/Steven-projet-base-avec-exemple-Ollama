@@ -76,12 +76,10 @@
    `ci.yaml` : ses contrôles PHP (doublon de `composer qa`, mauvais
    environnement), codespell (correcteur anglais sur un projet en français)
    et Prettier (contraire à `.editorconfig` et aux conventions Symfony).
-   Seul JSCPD (code dupliqué) reste rouge. Le code généré est exclu
-   (`.github/linters/.jscpd.json`) et la duplication des entités et des
-   tests est résorbée ; il ne signale plus que trois listes de `use`
-   identiques, chacune partagée par deux fichiers : des imports, que l'on
-   ne peut pas factoriser.
-   Décision à prendre.
+   JSCPD (code dupliqué) reste actif, réglé dans
+   `.github/linters/.jscpd.json` : code généré exclu, seuil 0 %, blocs de
+   15 lignes ou plus (raison écrite dans `ci.yaml`). La duplication des
+   entités et des tests est résorbée.
 
    GITLEAKS est vert : seule exception, l'`APP_SECRET` de `.env.dev`
    (`.github/linters/.gitleaks.toml`). Ce secret est public par conception

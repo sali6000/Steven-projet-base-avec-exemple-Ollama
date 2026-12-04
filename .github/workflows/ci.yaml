@@ -106,3 +106,9 @@ jobs:
           # yamllint, markdownlint et EditorConfig.
           VALIDATE_YAML_PRETTIER: false
           VALIDATE_MARKDOWN_PRETTIER: false
+          # JSCPD (code dupliqué) reste actif, réglé dans
+          # .github/linters/.jscpd.json : code généré exclu (reference.php,
+          # migrations), seuil 0 %, blocs de 15 lignes ou plus. En dessous,
+          # il ne trouve ici que la structure imposée par Symfony (débuts de
+          # fichier, imports, en-têtes, un getter Doctrine), qu'on ne peut
+          # pas factoriser. Tout copier-coller de 15 lignes fait échouer la CI.
