@@ -7,8 +7,8 @@ namespace App\Infrastructure\Persistence\Doctrine\Repository;
 use App\Application\Chat\Interface\ChatMessageRepositoryInterface;
 use App\Domain\Chat\ChatMessage as ChatMessageDomain;
 use App\Infrastructure\Persistence\Doctrine\Entity\Agent;
-use App\Infrastructure\Persistence\Doctrine\Entity\ChatConversation as ChatConversation;
-use App\Infrastructure\Persistence\Doctrine\Entity\ChatMessage as ChatMessage;
+use App\Infrastructure\Persistence\Doctrine\Entity\ChatConversation;
+use App\Infrastructure\Persistence\Doctrine\Entity\ChatMessage;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

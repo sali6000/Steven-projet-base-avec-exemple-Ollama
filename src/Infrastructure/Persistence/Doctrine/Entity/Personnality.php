@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence\Doctrine\Entity;
 
-use App\Infrastructure\Persistence\Doctrine\Repository\PersonnalityRepository as RepositoryPersonnalityRepository;
+use App\Infrastructure\Persistence\Doctrine\Repository\PersonnalityRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -28,5 +28,5 @@ use Doctrine\ORM\Mapping as ORM;
  * Colonnes communes (id, code, nom, description, actif, prompt) et leurs
  * accesseurs : hérités de PromptFragment.
  */
-#[ORM\Entity(repositoryClass: RepositoryPersonnalityRepository::class)]
+#[ORM\Entity(repositoryClass: PersonnalityRepository::class)]
 class Personnality extends PromptFragment {}

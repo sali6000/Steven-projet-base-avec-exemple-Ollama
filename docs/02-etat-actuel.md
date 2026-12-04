@@ -26,6 +26,10 @@
   Personnality). Le côté inverse des relations agent ↔ éléments de prompt
   (`Job::$agents`…), appelé nulle part, est retiré : relations à sens
   unique depuis Agent. Schéma de la base inchangé, pas de migration.
+- Restes de l'ancienne structure nettoyés : EntityManager redondant retiré
+  de ChatMessageRepository, `final` sur ChatType et tous les repositories,
+  `Model::removeChatConversation()` (inutilisable) et son exception
+  supprimées, alias d'import inutiles retirés.
 - Exceptions dédiées, rangées dans le dossier `Exception/` de la couche qui
   définit la règle ; les erreurs HTTP d'Ollama sont traduites en exceptions du
   port (`ChatModelException`). Seule une migration déjà exécutée garde un
@@ -68,19 +72,16 @@
 2. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-3. Nettoyer les restes de l'ancienne structure : alias inutile
-   `PersonnalityRepository as RepositoryPersonnalityRepository` dans l'entité
-   Personnality.
-4. CI, job `lint` (super-linter). Désactivés, raison écrite dans
+3. CI, job `lint` (super-linter). Désactivés, raison écrite dans
    `ci.yaml` : ses contrôles PHP (doublon de `composer qa`, mauvais
    environnement), codespell (correcteur anglais sur un projet en français)
    et Prettier (contraire à `.editorconfig` et aux conventions Symfony).
-   Encore rouges :
-   - JSCPD (code dupliqué) : le code généré est exclu
-     (`.github/linters/.jscpd.json`) ; le reste disparaîtra avec le
-     nettoyage du point 3, sans relever le seuil ;
-   - ENV : fichiers `.env*` (ordre des clés, guillemets), à traiter par le
-     développeur.
+   Seul JSCPD (code dupliqué) reste rouge. Le code généré est exclu
+   (`.github/linters/.jscpd.json`) et la duplication des entités et des
+   tests est résorbée ; il ne signale plus que trois listes de `use`
+   identiques, chacune partagée par deux fichiers : des imports, que l'on
+   ne peut pas factoriser.
+   Décision à prendre.
 
    GITLEAKS est vert : seule exception, l'`APP_SECRET` de `.env.dev`
    (`.github/linters/.gitleaks.toml`). Ce secret est public par conception
