@@ -9,8 +9,9 @@ plus que les fonctionnalités.
 Un développeur doit pouvoir cloner ce dépôt, le comprendre et partir dans
 sa propre direction sur des fondations solides et conventionnelles.
 Voir docs/01-vision.md (intention), docs/02-etat-actuel.md (où on en est,
-ce qui manque) et docs/03-guide-du-code.md (le trajet d'une requête, à lire
-avant le code).
+ce qui manque), docs/03-guide-du-code.md (le trajet d'une requête, à lire
+avant le code) et docs/04-concepts.md (les idées derrière l'architecture,
+sur un exemple hors projet).
 
 ## Rôle de l'IA : gardien de la qualité
 - Avant toute modification, vérifier qu'elle respecte l'architecture, les

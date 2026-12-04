@@ -3,7 +3,9 @@
 Ce guide se lit avant le code. Il suit **une question posée dans le
 navigateur** jusqu'aux agents IA, puis le chemin du retour jusqu'à l'écran.
 À chaque étape : le fichier concerné, son rôle, et ce qui se passe quand
-quelque chose échoue.
+quelque chose échoue. Les idées derrière ce découpage (où placer une règle,
+pourquoi deux classes par concept, comment tester chaque couche) sont
+expliquées dans docs/04-concepts.md.
 
 ## Le vocabulaire en une page
 
