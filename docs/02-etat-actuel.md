@@ -74,8 +74,14 @@
    - JSCPD (code dupliqué) : le code généré est exclu
      (`.github/linters/.jscpd.json`) ; le reste disparaîtra avec le
      nettoyage du point 3, sans relever le seuil ;
-   - ENV et GITLEAKS : fichiers `.env*` (ordre des clés, guillemets, et un
-     `APP_SECRET` publié dans `.env.dev`), à traiter par le développeur.
+   - ENV : fichiers `.env*` (ordre des clés, guillemets), à traiter par le
+     développeur.
+
+   GITLEAKS est vert : seule exception, l'`APP_SECRET` de `.env.dev`
+   (`.github/linters/.gitleaks.toml`). Ce secret est public par conception
+   (recette Symfony) et ne sert qu'en développement. **La production doit
+   définir son propre `APP_SECRET`** (variable d'environnement ou coffre à
+   secrets Symfony), jamais celui-ci.
 
 ## À vérifier
 - `Kernel.php` n'appartient à aucune couche Deptrac.
