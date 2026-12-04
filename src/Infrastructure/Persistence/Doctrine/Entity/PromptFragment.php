@@ -16,7 +16,7 @@ use Doctrine\ORM\Mapping as ORM;
  * colonnes dans sa propre table.
  *
  * Aucune relation ici : c'est Agent qui référence ses éléments de prompt
- * (Agent::$Job, $Context…), en relation à sens unique.
+ * (Agent::$jobs, $contexts…), en relation à sens unique.
  *
  * Couche : Infrastructure. Héritée par : Job, Context, Instruction,
  * Personality. AgentRepository lit leur prompt pour construire

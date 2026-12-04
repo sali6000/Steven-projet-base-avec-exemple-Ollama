@@ -58,23 +58,23 @@ final class AgentRepository extends ServiceEntityRepository implements AgentRepo
             id: $agent->getId()
                 ?? throw MissingIdentifierException::forEntity(DoctrineAgent::class),
             name: $agent->getName(),
-            jobs: array_values($agent->getJob()->map(
+            jobs: array_values($agent->getJobs()->map(
                 fn(DoctrineJob $job): Job => new Job(
                     name: $job->getName(),
                     description: $job->getDescription(),
                     prompt: $job->getPrompt(),
                 ),
             )->toArray()),
-            personalities: array_values($agent->getPersonnality()->map(
+            personalities: array_values($agent->getPersonalities()->map(
                 fn(DoctrinePersonality $personality): Personality => new Personality(
                     name: $personality->getName(),
                     prompt: $personality->getPrompt(),
                 ),
             )->toArray()),
-            rules: array_values($agent->getInstruction()->map(
+            rules: array_values($agent->getInstructions()->map(
                 fn(Instruction $instruction): string => $instruction->getPrompt(),
             )->toArray()),
-            contexts: array_values($agent->getContext()->map(
+            contexts: array_values($agent->getContexts()->map(
                 fn(Context $context): string => $context->getPrompt(),
             )->toArray()),
         );

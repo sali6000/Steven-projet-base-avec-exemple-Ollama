@@ -32,7 +32,7 @@ final class AgentRepositoryTest extends DoctrineTestCase
         $context = $this->aPrompt(Context::class, 'Symfony', 'Le projet utilise Symfony.');
         $agent = $this->anAgent('dev', $model)
             ->addJob($job)
-            ->addPersonnality($personality)
+            ->addPersonality($personality)
             ->addInstruction($instruction)
             ->addContext($context);
         $this->store($model, $job, $personality, $instruction, $context, $agent);

@@ -31,6 +31,9 @@
   Migration écrite à la main (`Version20261204100000`) : elle renomme sans
   rien effacer, là où `doctrine:migrations:diff` aurait supprimé puis
   recréé les tables, avec leurs données.
+- Propriétés de l'entité Agent en camelCase (`$model`, `$jobs`,
+  `$personalities`…), accesseurs selon la convention de MakerBundle
+  (`getJobs()`, `addJob()`). Schéma de la base inchangé, pas de migration.
 - Restes de l'ancienne structure nettoyés : EntityManager redondant retiré
   de ChatMessageRepository, `final` sur ChatType et tous les repositories,
   `Model::removeChatConversation()` (inutilisable) et son exception
@@ -85,9 +88,6 @@
    conventions posées. `/` répond 404 : une page d'accueil (liste des
    conversations) reste à créer. Créer une conversation appliquera la
    décision d'identité UUID v7 (voir docs/01-vision.md).
-2. Passer en camelCase les propriétés de l'entité Agent ($Model,
-   $Personnality…) et leurs accesseurs ; sans migration (les noms en base
-   viennent des entités, pas des propriétés).
 
 ## À vérifier
 - `Kernel.php` n'appartient à aucune couche Deptrac.

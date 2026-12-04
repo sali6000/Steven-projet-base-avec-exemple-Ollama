@@ -18,10 +18,6 @@ use Doctrine\ORM\Mapping as ORM;
  * Domain\Agent\Agent. Le reste de l'application ne voit jamais cette classe :
  * c'est la règle « les entités Doctrine ne sortent jamais de l'Infrastructure ».
  *
- * Les propriétés de relation commencent par une majuscule ($Model, $Job…),
- * contrairement à la convention camelCase : reste de génération, à corriger
- * (docs/02-etat-actuel.md).
- *
  * Colonnes communes (id, code, nom, description, actif) et leurs
  * accesseurs : hérités de CatalogItem.
  */
@@ -31,7 +27,7 @@ class Agent extends CatalogItem
     // Le modèle d'IA associé à l'agent. Nullable en base. Le chat utilise
     // aujourd'hui le modèle de la CONVERSATION, pas celui-ci.
     #[ORM\ManyToOne(inversedBy: 'agents')]
-    private ?Model $Model = null;
+    private ?Model $model = null;
 
     // Relations plusieurs-à-plusieurs : un agent a plusieurs personnalités,
     // contextes, métiers et instructions, et chacun peut servir à plusieurs
@@ -46,25 +42,25 @@ class Agent extends CatalogItem
      * @var Collection<int, Personality>
      */
     #[ORM\ManyToMany(targetEntity: Personality::class)]
-    private Collection $Personnality;
+    private Collection $personalities;
 
     /**
      * @var Collection<int, Context>
      */
     #[ORM\ManyToMany(targetEntity: Context::class)]
-    private Collection $Context;
+    private Collection $contexts;
 
     /**
      * @var Collection<int, Job>
      */
     #[ORM\ManyToMany(targetEntity: Job::class)]
-    private Collection $Job;
+    private Collection $jobs;
 
     /**
      * @var Collection<int, Instruction>
      */
     #[ORM\ManyToMany(targetEntity: Instruction::class)]
-    private Collection $Instruction;
+    private Collection $instructions;
 
     /**
      * @var Collection<int, ChatMessage>
@@ -74,21 +70,21 @@ class Agent extends CatalogItem
 
     public function __construct()
     {
-        $this->Personnality = new ArrayCollection();
-        $this->Context = new ArrayCollection();
-        $this->Job = new ArrayCollection();
-        $this->Instruction = new ArrayCollection();
+        $this->personalities = new ArrayCollection();
+        $this->contexts = new ArrayCollection();
+        $this->jobs = new ArrayCollection();
+        $this->instructions = new ArrayCollection();
         $this->chatMessages = new ArrayCollection();
     }
 
     public function getModel(): ?Model
     {
-        return $this->Model;
+        return $this->model;
     }
 
-    public function setModel(?Model $Model): static
+    public function setModel(?Model $model): static
     {
-        $this->Model = $Model;
+        $this->model = $model;
 
         return $this;
     }
@@ -96,27 +92,26 @@ class Agent extends CatalogItem
     /**
      * @return Collection<int, Personality>
      */
-    public function getPersonnality(): Collection
+    public function getPersonalities(): Collection
     {
-        return $this->Personnality;
+        return $this->personalities;
     }
 
-    // Les méthodes add…/remove… ci-dessous (générées par MakerBundle) tiennent à
-    // jour LES DEUX côtés d'une relation : ajouter un métier à l'agent ajoute
-    // aussi l'agent dans la liste du métier. Sans cela, les objets en mémoire
-    // se contrediraient jusqu'au prochain rechargement depuis la base.
-    public function addPersonnality(Personality $personnality): static
+    // add…() ignore un élément déjà présent : sans ce contrôle, l'agent
+    // l'aurait deux fois en mémoire, et Doctrine tenterait d'écrire deux fois
+    // la même ligne dans la table de liaison (clé primaire violée au flush).
+    public function addPersonality(Personality $personality): static
     {
-        if (!$this->Personnality->contains($personnality)) {
-            $this->Personnality->add($personnality);
+        if (!$this->personalities->contains($personality)) {
+            $this->personalities->add($personality);
         }
 
         return $this;
     }
 
-    public function removePersonnality(Personality $personnality): static
+    public function removePersonality(Personality $personality): static
     {
-        $this->Personnality->removeElement($personnality);
+        $this->personalities->removeElement($personality);
 
         return $this;
     }
@@ -124,15 +119,15 @@ class Agent extends CatalogItem
     /**
      * @return Collection<int, Context>
      */
-    public function getContext(): Collection
+    public function getContexts(): Collection
     {
-        return $this->Context;
+        return $this->contexts;
     }
 
     public function addContext(Context $context): static
     {
-        if (!$this->Context->contains($context)) {
-            $this->Context->add($context);
+        if (!$this->contexts->contains($context)) {
+            $this->contexts->add($context);
         }
 
         return $this;
@@ -140,7 +135,7 @@ class Agent extends CatalogItem
 
     public function removeContext(Context $context): static
     {
-        $this->Context->removeElement($context);
+        $this->contexts->removeElement($context);
 
         return $this;
     }
@@ -148,15 +143,15 @@ class Agent extends CatalogItem
     /**
      * @return Collection<int, Job>
      */
-    public function getJob(): Collection
+    public function getJobs(): Collection
     {
-        return $this->Job;
+        return $this->jobs;
     }
 
     public function addJob(Job $job): static
     {
-        if (!$this->Job->contains($job)) {
-            $this->Job->add($job);
+        if (!$this->jobs->contains($job)) {
+            $this->jobs->add($job);
         }
 
         return $this;
@@ -164,7 +159,7 @@ class Agent extends CatalogItem
 
     public function removeJob(Job $job): static
     {
-        $this->Job->removeElement($job);
+        $this->jobs->removeElement($job);
 
         return $this;
     }
@@ -172,15 +167,15 @@ class Agent extends CatalogItem
     /**
      * @return Collection<int, Instruction>
      */
-    public function getInstruction(): Collection
+    public function getInstructions(): Collection
     {
-        return $this->Instruction;
+        return $this->instructions;
     }
 
     public function addInstruction(Instruction $instruction): static
     {
-        if (!$this->Instruction->contains($instruction)) {
-            $this->Instruction->add($instruction);
+        if (!$this->instructions->contains($instruction)) {
+            $this->instructions->add($instruction);
         }
 
         return $this;
@@ -188,7 +183,7 @@ class Agent extends CatalogItem
 
     public function removeInstruction(Instruction $instruction): static
     {
-        $this->Instruction->removeElement($instruction);
+        $this->instructions->removeElement($instruction);
 
         return $this;
     }

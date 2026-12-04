@@ -37,7 +37,7 @@ class AppFixtures extends Fixture
         $model = $this->createModel("qwen3.5:0.8b", "qwen3");
 
         // PERSONNALITIES
-        $personnality = $this->createPrompt(
+        $personality = $this->createPrompt(
             Personality::class,
             "prudent_analytique",
             <<<'PROMPT'
@@ -59,7 +59,7 @@ Reste respectueux et constructif : critique les idées et leurs conséquences, j
 PROMPT,
         );
 
-        $personnality2 = $this->createPrompt(
+        $personality2 = $this->createPrompt(
             Personality::class,
             "innovateur_ambitieux",
             "Tu es curieux, créatif et tourné vers les possibilités. Tu privilégies les solutions qui ouvrent de nouvelles options et peuvent apporter un gain important à long terme. Ne rejette pas une idée uniquement parce qu'elle comporte des risques : propose des moyens de les tester ou de les réduire. Donne une recommandation claire, explique le bénéfice potentiel et précise les hypothèses dont elle dépend.",
@@ -81,7 +81,7 @@ PROMPT,
             code: "agent_test",
             model: $model,
             instruction: $instruction,
-            personnality: $personnality,
+            personality: $personality,
             context: $context,
             job: $job,
         );
@@ -90,7 +90,7 @@ PROMPT,
             code: "orne",
             model: $model,
             instruction: $instruction2,
-            personnality: $personnality2,
+            personality: $personality2,
             context: $context2,
             job: $job2,
         );
@@ -103,8 +103,8 @@ PROMPT,
         // PERSIST
         $this->persistEntities([
             $model,
-            $personnality,
-            $personnality2,
+            $personality,
+            $personality2,
             $instruction,
             $instruction2,
             $context,
@@ -152,7 +152,7 @@ PROMPT,
         string $code,
         Model $model,
         Instruction $instruction,
-        Personality $personnality,
+        Personality $personality,
         Context $context,
         Job $job,
         string $name = "aucun nom",
@@ -162,7 +162,7 @@ PROMPT,
         ->setCode($code)
         ->setModel($model)
         ->addInstruction($instruction)
-        ->addPersonnality($personnality)
+        ->addPersonality($personality)
         ->addContext($context)
         ->addJob($job)
         ->setIsActive(true)

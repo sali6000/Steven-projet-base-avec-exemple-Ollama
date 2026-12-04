@@ -28,7 +28,7 @@ class Model extends CatalogItem
     /**
      * @var Collection<int, Agent>
      */
-    #[ORM\OneToMany(targetEntity: Agent::class, mappedBy: 'Model')]
+    #[ORM\OneToMany(targetEntity: Agent::class, mappedBy: 'model')]
     private Collection $agents;
 
     /**
