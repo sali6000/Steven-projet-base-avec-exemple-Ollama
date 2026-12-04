@@ -98,3 +98,11 @@ jobs:
           # → « project »). Plus de 250 fausses alertes, aucune vraie hormis
           # « Personnality », déjà à renommer (docs/02-etat-actuel.md).
           VALIDATE_SPELL_CODESPELL: false
+          # Prettier impose sa propre mise en forme, non réglable sur ces
+          # points : indentation de deptrac.yaml contraire à .editorconfig,
+          # marqueurs Symfony Flex déplacés dans compose.yaml, guillemets
+          # doubles dans la configuration Symfony, tableaux Markdown alignés
+          # en lignes de centaines de caractères. La forme reste contrôlée par
+          # yamllint, markdownlint et EditorConfig.
+          VALIDATE_YAML_PRETTIER: false
+          VALIDATE_MARKDOWN_PRETTIER: false
