@@ -21,7 +21,7 @@
   propriétés non nullables (seul `$id`, généré par la base, reste nullable).
 - Colonnes communes des entités factorisées dans deux classes parentes
   Doctrine (`#[ORM\MappedSuperclass]`, sans table à elles) : `CatalogItem`
-  (id, code, nom, description, actif ; héritée par Agent et Model) et
+  (ID, code, nom, description, actif ; héritée par Agent et Model) et
   `PromptFragment` (ajoute `prompt` ; héritée par Job, Context, Instruction,
   Personnality). Le côté inverse des relations agent ↔ éléments de prompt
   (`Job::$agents`…), appelé nulle part, est retiré : relations à sens
