@@ -1,5 +1,10 @@
 doctrine_migrations:
     enable_service_migrations: true
+    # Les migrations sont du SQL généré par Doctrine : elles vivent avec les
+    # entités, dans l'Infrastructure. Attention : la table
+    # doctrine_migration_versions retient chaque migration jouée par son nom
+    # de classe complet. Changer ce namespace impose de renommer ces lignes
+    # dans les bases existantes (voir docs/02-etat-actuel.md).
     migrations_paths:
-        'App\Migrations': '%kernel.project_dir%/src/Migrations'
+        'App\Infrastructure\Persistence\Doctrine\Migrations': '%kernel.project_dir%/src/Infrastructure/Persistence/Doctrine/Migrations'
     enable_profiler: false

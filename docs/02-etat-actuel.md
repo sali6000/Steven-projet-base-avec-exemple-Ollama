@@ -3,7 +3,15 @@
 ## Fait
 - Couches Domain / Application / Infrastructure en place ; le Chat est migré
   (ports, cas d'usage SendMessageToAgents et GetConversationById).
-- Entités, repositories et fixtures Doctrine dans Infrastructure/Persistence/Doctrine.
+- Entités, repositories, fixtures et migrations Doctrine dans
+  Infrastructure/Persistence/Doctrine. Les migrations y sont arrivées le
+  4 décembre 2026 (namespace `App\Migrations` devenu
+  `App\Infrastructure\Persistence\Doctrine\Migrations`). Une base créée avant
+  cette date garde les anciens noms dans `doctrine_migration_versions`, et
+  Doctrine voudrait tout rejouer. À lancer une fois par base (ajouter
+  `--env=test` pour la base de test) :
+  `docker compose exec php bin/console dbal:run-sql "UPDATE doctrine_migration_versions SET version = REPLACE(version, 'App\Migrations\', 'App\Infrastructure\Persistence\Doctrine\Migrations\')"`,
+  puis vérifier avec `doctrine:migrations:status` (0 « New »).
 - PHP-CS-Fixer (`@PER-CS`), PHPStan (niveau 6, avec phpstan/phpstan-doctrine
   et ses règles), Deptrac (0 violation) et PHPUnit, réunis dans `composer qa`.
   Aucune baseline, aucune erreur ignorée. Tout le code est au format PER.
@@ -50,9 +58,8 @@
 2. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-3. Nettoyer les restes de l'ancienne structure : .gitignore de placeholder
-   (src/Presentation/Controller, src/Migrations), nom et description du squelette dans
-   `composer.json`, `EntityManagerInterface` redondant dans
+3. Nettoyer les restes de l'ancienne structure : nom et description du
+   squelette dans `composer.json`, `EntityManagerInterface` redondant dans
    ChatMessageRepository, classes non `final` (ChatType, repositories),
    `Model::removeChatConversation()` inutilisée et inutilisable (sa garde se
    déclenche toujours), alias inutile `PersonnalityRepository as
@@ -62,8 +69,7 @@
    vert avant fusion. La CI devra aussi créer et migrer la base de test.
 
 ## À vérifier
-- Emplacement des migrations (src/Migrations) ; ni elles ni `Kernel.php`
-  n'appartiennent à une couche Deptrac.
+- `Kernel.php` n'appartient à aucune couche Deptrac.
 - Quand le modèle échoue, la question reste enregistrée sans réponse
   (SendMessageToAgents la sauvegarde avant d'interroger les agents) :
   comportement à confirmer ou à changer.

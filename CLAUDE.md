@@ -39,7 +39,7 @@ avant le code).
   Ne dépend que de `Domain/` et des interfaces PSR (standards sans
   implémentation, ex. PSR-20 `ClockInterface` pour l'heure courante) ;
   autorisation déclarée dans deptrac.yaml (couche `Psr`).
-- `Infrastructure/` : adapters (`Persistence/Doctrine/{Entity,Repository,DataFixtures}`,
+- `Infrastructure/` : adapters (`Persistence/Doctrine/{Entity,Repository,DataFixtures,Migrations}`,
   `API/OllamaChatClient`). Seule couche autorisée à utiliser Doctrine.
 - `Presentation/` : présentation (`Controller/`, `Form/`). Appelle l'Application, jamais l'Infrastructure.
 
