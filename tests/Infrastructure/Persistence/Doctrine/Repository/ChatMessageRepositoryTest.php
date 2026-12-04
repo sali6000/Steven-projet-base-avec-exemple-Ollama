@@ -48,23 +48,28 @@ final class ChatMessageRepositoryTest extends DoctrineTestCase
 
     public function testStoresAUserQuestionWithoutAgent(): void
     {
-        $model = $this->aModel();
-        $conversation = $this->aConversation($model);
-        $this->store($model, $conversation);
-        $conversationId = $conversation->getId();
-        self::assertNotNull($conversationId);
-
-        $this->repository()->persistMessage(new ChatMessage(
-            content: 'Bonjour',
-            author: MessageAuthor::User,
-            createdAt: new \DateTimeImmutable('2026-12-01 10:00:00'),
-            conversationId: $conversationId,
-        ));
+        $this->storeAUserQuestion();
 
         self::assertNull($this->theOnlyStoredMessage()->getAgent());
     }
 
     public function testWritesTheAuthorAsTheTextAlreadyStoredInTheDatabase(): void
+    {
+        $this->storeAUserQuestion();
+
+        // On lit la colonne brute, sans Doctrine : c'est 'me', comme dans les
+        // messages enregistrés avant l'enum. Si quelqu'un change la valeur
+        // d'un cas, ce test casse avant que les anciennes lignes deviennent
+        // illisibles.
+        self::assertSame(
+            'me',
+            $this->entityManager->getConnection()->fetchOne('SELECT author FROM chat_message'),
+        );
+    }
+
+    // Préparation et action communes aux tests d'une question de
+    // l'utilisateur : une conversation en base, puis un message sans agent.
+    private function storeAUserQuestion(): void
     {
         $model = $this->aModel();
         $conversation = $this->aConversation($model);
@@ -78,15 +83,6 @@ final class ChatMessageRepositoryTest extends DoctrineTestCase
             createdAt: new \DateTimeImmutable('2026-12-01 10:00:00'),
             conversationId: $conversationId,
         ));
-
-        // On lit la colonne brute, sans Doctrine : c'est 'me', comme dans les
-        // messages enregistrés avant l'enum. Si quelqu'un change la valeur
-        // d'un cas, ce test casse avant que les anciennes lignes deviennent
-        // illisibles.
-        self::assertSame(
-            'me',
-            $this->entityManager->getConnection()->fetchOne('SELECT author FROM chat_message'),
-        );
     }
 
     private function repository(): ChatMessageRepository
