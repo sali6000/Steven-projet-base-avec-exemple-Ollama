@@ -68,11 +68,10 @@
 2. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-3. Nettoyer les restes de l'ancienne structure : classes non `final`
-   (ChatType, repositories), `Model::removeChatConversation()` inutilisée et
-   inutilisable (sa garde se déclenche toujours), alias inutile
-   `PersonnalityRepository as RepositoryPersonnalityRepository` dans l'entité
-   Personnality.
+3. Nettoyer les restes de l'ancienne structure :
+   `Model::removeChatConversation()` inutilisée et inutilisable (sa garde se
+   déclenche toujours), alias inutile `PersonnalityRepository as
+   RepositoryPersonnalityRepository` dans l'entité Personnality.
 4. CI, job `lint` (super-linter). Désactivés, raison écrite dans
    `ci.yaml` : ses contrôles PHP (doublon de `composer qa`, mauvais
    environnement), codespell (correcteur anglais sur un projet en français)

@@ -20,7 +20,7 @@ use Doctrine\Persistence\ManagerRegistry;
  *
  * @extends ServiceEntityRepository<Instruction>
  */
-class InstructionRepository extends ServiceEntityRepository
+final class InstructionRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {

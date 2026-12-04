@@ -20,7 +20,7 @@ use Doctrine\Persistence\ManagerRegistry;
  *
  * @extends ServiceEntityRepository<Context>
  */
-class ContextRepository extends ServiceEntityRepository
+final class ContextRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {

@@ -20,7 +20,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  *
  * Couche : Présentation. Utilisé par : ChatController.
  */
-class ChatType extends AbstractType
+final class ChatType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
