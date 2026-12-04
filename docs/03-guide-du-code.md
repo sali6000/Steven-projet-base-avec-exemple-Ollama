@@ -10,7 +10,7 @@ expliquées dans docs/04-concepts.md.
 ## Le vocabulaire en une page
 
 | Mot | Ce que c'est | Exemple dans le projet |
-|---|---|---|
+| --- | --- | --- |
 | **Couche** | Un groupe de fichiers avec une responsabilité et des règles de dépendance. Une couche « intérieure » ne connaît jamais une couche « extérieure ». | `src/Domain`, `src/Application`, `src/Infrastructure` |
 | **Domain** | Le cœur métier, en PHP pur : les objets et les règles qui seraient vrais même sans Symfony, sans base, sans Ollama. | `Agent` sait construire son prompt |
 | **Application** | Les **cas d'usage** : ce que l'application sait faire, étape par étape. Un cas d'usage orchestre, il ne sait ni lire une base ni appeler une API. | `SendMessageToAgents` |
@@ -77,7 +77,7 @@ Le cas d'usage ne sait pas *comment* on lit la base ou appelle Ollama. Il
 reçoit dans son constructeur des **ports** :
 
 | Port (Application) | Rôle | Adapter en production (Infrastructure) |
-|---|---|---|
+| --- | --- | --- |
 | `Application/Chat/Interface/ChatConversationRepositoryInterface` | trouver une conversation | `ChatConversationRepository` (Doctrine) |
 | `Application/Agent/Interface/AgentRepositoryInterface` | trouver un agent par son code | `AgentRepository` (Doctrine) |
 | `Application/Chat/Interface/ChatMessageRepositoryInterface` | enregistrer un message | `ChatMessageRepository` (Doctrine) |
@@ -128,7 +128,7 @@ réponse.
 
 ## Résumé du trajet
 
-```
+```text
 Navigateur
   → ChatController            (Présentation : HTTP, formulaire, codes d'erreur)
     → GetConversationById      (Application)
@@ -145,7 +145,7 @@ Navigateur
 Tout se lance avec `docker compose exec php composer qa`.
 
 | Ce qui est vérifié | Test | Avec quoi |
-|---|---|---|
+| --- | --- | --- |
 | Le prompt d'un agent, au caractère près | `tests/Domain/Agent/AgentTest.php` | PHP pur |
 | L'ordre et les règles du cas d'usage | `tests/Application/Chat/UseCase/SendMessageToAgentsTest.php` | faux en mémoire (`tests/Fake/`) |
 | Les appels HTTP à Ollama et leurs erreurs | `tests/Infrastructure/API/OllamaChatClientTest.php` | `MockHttpClient` (faux serveur HTTP) |
@@ -162,7 +162,7 @@ En plus des tests, `composer qa` lance :
 ## Où ajouter quoi
 
 | Je veux… | Je crée… |
-|---|---|
+| --- | --- |
 | une nouvelle règle métier | une méthode ou un objet dans `src/Domain/` + son test |
 | une nouvelle action de l'application | un cas d'usage dans `src/Application/<Concept>/UseCase/` + son test avec des faux |
 | un besoin vers l'extérieur (base, API) | un port dans `src/Application/<Concept>/Interface/`, son adapter dans `src/Infrastructure/`, et un faux dans `tests/Fake/` |

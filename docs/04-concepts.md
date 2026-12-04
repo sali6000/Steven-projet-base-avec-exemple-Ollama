@@ -9,7 +9,7 @@ docs/03-guide-du-code.md.
 ## Dans quel ordre construire
 
 | Étape | Couche | Contenu |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Domain | règles et objets métier (`Product`, `Order`, `Price`, `Quantity`…) |
 | 2 | Application | cas d'usage et ports (interfaces) dont ils ont besoin, testés tout de suite avec des faux en mémoire (`tests/Fake/`) |
 | 3 | Infrastructure | entités Doctrine, repositories qui implémentent les ports, migrations |
@@ -131,7 +131,7 @@ Chaque couche est testée isolément : on remplace ce qui l'entoure, sauf ce
 qu'on teste justement.
 
 | Ce qu'on teste | Ce qu'on remplace | Ce qui reste réel |
-|---|---|---|
+| --- | --- | --- |
 | Domain, cas d'usage | les ports, par des faux en mémoire (`tests/Fake/`) | le Domain, l'Application |
 | Contrôleur | les ports, par les mêmes faux (`when@test` dans `config/services.yaml`) | Symfony, le routage, le formulaire, le contrôleur |
 | Repository Doctrine | rien | la vraie base de test |

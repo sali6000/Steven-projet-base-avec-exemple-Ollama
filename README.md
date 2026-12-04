@@ -13,7 +13,7 @@ direction sur des fondations solides et conventionnelles.
 
 - **Quatre couches**, chacune avec ses règles de dépendance :
 
-  ```
+  ```text
   src/
   ├── Domain/          PHP pur : objets et règles métier (aucune dépendance)
   ├── Application/     cas d'usage, ports (interfaces), DTO, exceptions
@@ -87,7 +87,7 @@ docker compose exec php composer qa
 ```
 
 | Outil | Vérifie |
-|---|---|
+| --- | --- |
 | PHP-CS-Fixer | le style de code (PER Coding Style), en lecture seule |
 | PHPStan (niveau 6) | la cohérence des types, y compris avec le mapping Doctrine |
 | Deptrac | qu'aucune couche ne franchit une frontière interdite |
