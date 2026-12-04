@@ -56,7 +56,7 @@ Vous ouvrez `https://localhost/conversations/6`.
 
 Quand vous envoyez une question valide, le contrôleur appelle
 **`src/Application/Chat/UseCase/SendMessageToAgents.php`** avec trois choses :
-l'id de la conversation, votre question, et la liste des codes d'agents.
+l'ID de la conversation, votre question, et la liste des codes d'agents.
 
 Ces codes ne sont pas écrits dans le code : ils viennent du paramètre
 `app.chat.agent_codes` de **`config/services.yaml`**. Changer les agents

@@ -43,7 +43,7 @@ Le Domain ne contient pas seulement des données, il contient des **règles** :
   somme des lignes.
 
 Il **décide** (« 5 demandés, 3 disponibles : refusé ») et ignore tout du
-reste : il ne sait pas qu'une base existe, ni qu'un e-mail doit partir.
+reste : il ne sait pas qu'une base existe, ni qu'un email doit partir.
 
 La règle vit dans l'objet qui la protège :
 
@@ -76,7 +76,7 @@ panier », « valider la commande »). Il ne décide pas, il **coordonne** :
 - il charge les objets nécessaires, par les ports ;
 - il demande au Domain d'agir, dans le bon ordre ;
 - il enregistre les résultats, par les ports ;
-- il parle au monde extérieur (e-mail de confirmation, paiement), toujours
+- il parle au monde extérieur (email de confirmation, paiement), toujours
   par des ports ;
 - il traduit les cas « introuvable » en exceptions dédiées ;
 - il renvoie un DTO à l'appelant.

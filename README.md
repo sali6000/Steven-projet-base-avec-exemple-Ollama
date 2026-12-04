@@ -51,7 +51,7 @@ direction sur des fondations solides et conventionnelles.
    docker compose up --wait
    ```
 
-2. Indiquer où joindre Ollama, dans un fichier `.env.local` (ignoré par git)
+2. Indiquer où joindre Ollama, dans un fichier `.env.local` (ignoré par Git)
    à la racine. Depuis le conteneur, la machine hôte s'appelle
    `host.docker.internal` :
 

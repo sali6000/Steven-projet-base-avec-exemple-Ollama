@@ -68,7 +68,7 @@
    RepositoryPersonnalityRepository` dans l'entité Personnality.
 4. CI : le job `lint` (super-linter) a échoué au premier push, faute de
    pouvoir installer les dépendances avec son propre PHP (8.5.11, sans
-   l'extension xml). Ses contrôles PHP sont désactivés (doublon de
+   l'extension XML). Ses contrôles PHP sont désactivés (doublon de
    `composer qa`, mauvais environnement) ; il garde YAML, Markdown,
    Dockerfile, shell et workflows. Corriger ce qu'il signale encore, à
    partir de son journal sur GitHub.
@@ -77,9 +77,9 @@
 - `Kernel.php` n'appartient à aucune couche Deptrac.
 - `frankenphp/docker-entrypoint.sh` (ligne 36) cherche les migrations dans
   `./migrations`, dossier du modèle symfony-docker qui n'a jamais existé
-  ici : la migration automatique au démarrage ne s'exécute pas. Le README
-  fait lancer la migration à la main ; corriger le chemin ou assumer
-  l'étape manuelle.
+  ici : la migration automatique au démarrage ne s'exécute pas. Les
+  instructions d'installation font lancer la migration à la main ; corriger
+  le chemin ou assumer l'étape manuelle.
 - Quand le modèle échoue, la question reste enregistrée sans réponse
   (SendMessageToAgents la sauvegarde avant d'interroger les agents) :
   comportement à confirmer ou à changer.
