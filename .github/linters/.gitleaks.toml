@@ -1,0 +1,21 @@
+# GITLEAKS : cherche des secrets (mots de passe, clés d'API) publiés par
+# erreur. Lancé par super-linter (job lint de la CI), qui lit ce fichier.
+#
+# On garde toutes les règles par défaut, avec une seule exception, examinée :
+# l'APP_SECRET de .env.dev. Ce fichier est versionné volontairement par la
+# recette Symfony (depuis 7.2) pour qu'un projet cloné démarre sans
+# configuration ; son secret ne sert qu'en développement et ne protège rien
+# de réel. La production doit définir son propre APP_SECRET (variable
+# d'environnement ou coffre à secrets), jamais celui-ci.
+# L'exception exige les deux conditions (AND) : ce fichier ET cette ligne.
+# Tout autre secret, y compris ailleurs dans .env.dev, reste signalé.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "APP_SECRET de développement, public par conception (.env.dev)"
+condition = "AND"
+paths = ['''(^|/)\.env\.dev$''']
+regexTarget = "line"
+regexes = ['''^APP_SECRET=''']
