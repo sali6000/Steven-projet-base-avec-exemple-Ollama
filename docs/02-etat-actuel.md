@@ -1,4 +1,4 @@
-# État actuel (3 décembre 2026)
+# État actuel (4 décembre 2026)
 
 ## Fait
 - Couches Domain / Application / Infrastructure en place ; le Chat est migré
@@ -69,6 +69,11 @@
 
 ## À vérifier
 - `Kernel.php` n'appartient à aucune couche Deptrac.
+- `frankenphp/docker-entrypoint.sh` (ligne 36) cherche les migrations dans
+  `./migrations`, dossier du modèle symfony-docker qui n'a jamais existé
+  ici : la migration automatique au démarrage ne s'exécute pas. Le README
+  fait lancer la migration à la main ; corriger le chemin ou assumer
+  l'étape manuelle.
 - Quand le modèle échoue, la question reste enregistrée sans réponse
   (SendMessageToAgents la sauvegarde avant d'interroger les agents) :
   comportement à confirmer ou à changer.
