@@ -58,8 +58,7 @@
 2. Renommer Personnality en Personality, et passer en camelCase les
    propriétés de l'entité Agent ($Model, $Personnality…) ; migration
    nécessaire.
-3. Nettoyer les restes de l'ancienne structure : nom et description du
-   squelette dans `composer.json`, `EntityManagerInterface` redondant dans
+3. Nettoyer les restes de l'ancienne structure : `EntityManagerInterface` redondant dans
    ChatMessageRepository, classes non `final` (ChatType, repositories),
    `Model::removeChatConversation()` inutilisée et inutilisable (sa garde se
    déclenche toujours), alias inutile `PersonnalityRepository as
